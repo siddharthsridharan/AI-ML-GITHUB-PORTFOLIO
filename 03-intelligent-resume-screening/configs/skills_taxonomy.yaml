@@ -1,0 +1,10 @@
+# Small starting list. Extend it from documented job requirements.
+skills:
+  python: [python]
+  java: [java]
+  sql: [sql]
+  machine_learning: [machine learning, ml]
+  scikit_learn: [scikit-learn, sklearn]
+  flask: [flask]
+  react: [react, react.js, reactjs]
+  aws: [aws, amazon web services]

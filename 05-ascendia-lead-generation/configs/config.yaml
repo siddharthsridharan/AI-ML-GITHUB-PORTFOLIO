@@ -1,0 +1,14 @@
+project:
+  name: ascendia-lead-generation
+  stage: skeleton
+random_seed: 42
+paths:
+  input: data/input
+  processed: data/processed
+  exports: data/exports
+  artifacts: artifacts
+review:
+  # Untuned starting value. Records below this score need review.
+  confidence_threshold: 0.8
+export:
+  approved_only: true

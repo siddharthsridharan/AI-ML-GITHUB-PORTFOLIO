@@ -1,0 +1,13 @@
+project:
+  name: semantic-job-recommender
+  stage: skeleton
+random_seed: 42
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  artifacts: artifacts
+retrieval:
+  method: tfidf
+  candidate_count: 100
+recommendations:
+  top_k: 10

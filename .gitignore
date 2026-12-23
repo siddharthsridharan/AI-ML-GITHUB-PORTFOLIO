@@ -1,0 +1,12 @@
+# Each project has its own .gitignore. These rules cover the whole portfolio.
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+node_modules/
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

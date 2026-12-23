@@ -1,0 +1,10 @@
+industries:
+  structural_engineering:
+    label: Structural engineering
+    keywords: [structural engineering, structural design]
+  civil_engineering:
+    label: Civil engineering
+    keywords: [civil engineering, civil works]
+  consultancy:
+    label: Consultancy
+    keywords: [consultancy, consulting]

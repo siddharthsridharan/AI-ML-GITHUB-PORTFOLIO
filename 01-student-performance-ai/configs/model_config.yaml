@@ -1,0 +1,13 @@
+# Starting settings, not tuned values.
+selection_metric: macro_f1
+models:
+  majority_baseline:
+    strategy: most_frequent
+  logistic_regression:
+    max_iter: 1000
+    class_weight: balanced
+  random_forest:
+    n_estimators: 300
+    class_weight: balanced
+  hist_gradient_boosting:
+    learning_rate: 0.1

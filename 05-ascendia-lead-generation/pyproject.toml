@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ascendia-lead-generation"
+version = "0.1.0"
+description = "Organize company records into scored, deduplicated leads ready for human review."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Siddharth Sridharan" }]
+dependencies = [
+    "email-validator",
+    "fastapi",
+    "httpx",
+    "joblib",
+    "numpy",
+    "openpyxl",
+    "pandas",
+    "phonenumbers",
+    "pydantic>=2",
+    "pyyaml",
+    "rapidfuzz",
+    "scikit-learn",
+    "streamlit",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+dev = [
+    "jupyterlab",
+    "matplotlib",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/leadgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["src", ".", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

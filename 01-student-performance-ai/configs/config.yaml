@@ -1,0 +1,18 @@
+project:
+  name: student-performance-ai
+  stage: skeleton
+random_seed: 42
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  artifacts: artifacts
+  figures: reports/figures
+data:
+  target_source: G3
+  # Decide and document before training.
+  category_thresholds: null
+  sensitive_to_leakage: [G1, G2]
+split:
+  train: 0.7
+  validation: 0.15
+  test: 0.15

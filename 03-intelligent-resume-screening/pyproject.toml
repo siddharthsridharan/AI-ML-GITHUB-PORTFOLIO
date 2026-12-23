@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "intelligent-resume-screening"
+version = "0.1.0"
+description = "Match resumes to a job description with explainable rankings and human review."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Siddharth Sridharan" }]
+dependencies = [
+    "flask>=3",
+    "numpy",
+    "pandas",
+    "pydantic>=2",
+    "pypdf",
+    "python-docx",
+    "pyyaml",
+    "scikit-learn",
+    "waitress",
+]
+
+[project.optional-dependencies]
+embeddings = [
+    "sentence-transformers",
+]
+dev = [
+    "jupyterlab",
+    "matplotlib",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/resume_screening"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["src", ".", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

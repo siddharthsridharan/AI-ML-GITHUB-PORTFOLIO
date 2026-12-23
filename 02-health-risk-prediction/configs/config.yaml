@@ -1,0 +1,15 @@
+project:
+  name: health-risk-prediction
+  stage: skeleton
+random_seed: 42
+active_condition: heart_disease
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  knowledge_base: data/knowledge_base/sources.yaml
+  artifacts: artifacts
+  figures: reports/figures
+split:
+  train: 0.7
+  validation: 0.15
+  test: 0.15

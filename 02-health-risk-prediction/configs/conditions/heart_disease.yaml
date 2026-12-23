@@ -1,0 +1,11 @@
+name: heart_disease
+enabled: true
+dataset:
+  source: https://archive.ics.uci.edu/dataset/45/heart+disease
+  # Fill in after checking the source page.
+  license_confirmed: false
+target:
+  column: num
+  # In the source data, 0 means no disease and higher values mean disease is present.
+  positive_when: greater_than_zero
+subgroups: [sex, age]

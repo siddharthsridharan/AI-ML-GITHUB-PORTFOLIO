@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "student-performance-ai"
+version = "0.1.0"
+description = "Predict a defined student performance category and explain the factors behind it."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "Siddharth Sridharan" }]
+dependencies = [
+    "fastapi",
+    "httpx",
+    "joblib",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "pydantic>=2",
+    "pyyaml",
+    "scikit-learn",
+    "streamlit",
+    "uvicorn",
+]
+
+[project.optional-dependencies]
+explain = [
+    "shap",
+]
+dev = [
+    "jupyterlab",
+    "matplotlib",
+    "pytest",
+    "pytest-cov",
+    "ruff",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/student_performance"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["src", ".", "frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

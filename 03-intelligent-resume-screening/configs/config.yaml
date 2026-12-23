@@ -1,0 +1,12 @@
+project:
+  name: intelligent-resume-screening
+  stage: skeleton
+random_seed: 42
+uploads:
+  allowed_extensions: [.pdf, .docx]
+  max_size_mb: 5
+ranking:
+  matcher: tfidf
+  top_k: 10
+review:
+  human_review_required: true

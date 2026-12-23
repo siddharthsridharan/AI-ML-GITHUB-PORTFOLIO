@@ -1,0 +1,8 @@
+name: diabetes
+enabled: false
+dataset:
+  source: null
+  license_confirmed: false
+target:
+  column: null
+subgroups: []

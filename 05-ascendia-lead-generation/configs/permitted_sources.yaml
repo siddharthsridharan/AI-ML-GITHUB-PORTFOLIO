@@ -1,0 +1,6 @@
+# Sources are blocked unless listed here with a completed terms review.
+default_action: deny
+sources:
+  - name: supplied_csv
+    type: local_file
+    allowed: true

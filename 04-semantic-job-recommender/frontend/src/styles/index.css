@@ -1,34 +1,23 @@
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  color: #1c2733;
-  background: #f6f8fa;
-}
-
-main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-nav {
-  display: flex;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-button {
-  padding: 0.5rem 1rem;
-  font: inherit;
-  cursor: pointer;
-}
-
-button[aria-current="page"] {
-  color: #ffffff;
-  background: #1f5fa8;
-}
-
-.placeholder {
-  padding: 1rem;
-  border: 1px dashed #8a99a8;
-}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1c2733; background: #f6f8fa; }
+main { max-width: 860px; margin: 0 auto; padding: 2rem 1rem; }
+h1 { margin: 0; }
+nav, .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin: 1rem 0; }
+form, article, table { width: 100%; background: #fff; border: 1px solid #d5dce3; border-radius: 8px; margin-bottom: 1rem; }
+form, article { padding: 1.25rem; }
+h3 { margin: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+legend, form > label { font-weight: 600; margin-bottom: 0.5rem; }
+.chip { border: 1px solid #b9c4cf; border-radius: 6px; padding: 0.25rem 0.6rem; cursor: pointer; }
+.chip:has(:checked) { background: #e3eefb; border-color: #1f5fa8; }
+#interests { display: block; width: 100%; padding: 0.5rem; font: inherit; border: 1px solid #8a99a8; border-radius: 6px; }
+button { padding: 0.35rem 0.8rem; font: inherit; color: #1f5fa8; background: #fff; border: 1px solid #1f5fa8; border-radius: 6px; cursor: pointer; }
+button.primary, button[aria-current="page"] { color: #fff; background: #1f5fa8; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.muted { color: #55636f; }
+.notice { padding: 0.5rem 0.75rem; background: #fff6da; border-radius: 6px; }
+.gap { padding: 0.6rem 0; border-top: 1px solid #e3e8ed; }
+[role="alert"] { padding: 0.5rem 0.75rem; color: #8a1c1c; background: #fdeaea; border-radius: 6px; }
+table { border-collapse: collapse; }
+caption { text-align: left; font-weight: 600; padding: 0.5rem 0; }
+th, td { padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; border-top: 1px solid #e3e8ed; }

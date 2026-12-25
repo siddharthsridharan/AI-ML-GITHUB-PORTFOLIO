@@ -1,0 +1,13 @@
+{
+  "notice": "FICTIONAL DEMO DATA. These companies and jobs do not exist. Any similarity to a real company is accidental.",
+  "jobs": [
+    {"id": "J01", "title": "Junior Data Analyst", "company": "Larkmoor Insights (fictional)", "location": "Chennai", "skills": ["python", "sql", "excel"], "description": "Clean sales records, write reports and answer questions from the finance team."},
+    {"id": "J02", "title": "Web Developer", "company": "Tidewick Studio (fictional)", "location": "Bengaluru", "skills": ["react", "flask", "sql"], "description": "Build customer pages and connect them to a small backend service."},
+    {"id": "J03", "title": "Platform Engineer", "company": "Copperfen Cloud (fictional)", "location": "Hyderabad", "skills": ["docker", "kubernetes", "linux"], "description": "Keep internal services running and improve release tools."},
+    {"id": "J04", "title": "Machine Learning Intern", "company": "Brindlewood Labs (fictional)", "location": "Chennai", "skills": ["python", "machine_learning", "scikit_learn", "pandas"], "description": "Prepare data and compare simple models for a forecasting team."},
+    {"id": "J05", "title": "Reporting Analyst", "company": "Oakhaven Retail (fictional)", "location": "Remote", "skills": ["sql", "excel", "data_visualization"], "description": "Create dashboards for store managers and explain weekly trends."},
+    {"id": "J06", "title": "Backend Developer", "company": "Stonewick Payments (fictional)", "location": "Pune", "skills": ["java", "sql", "testing", "git"], "description": "Build and test services that process invoices."},
+    {"id": "J07", "title": "NLP Engineer, Graduate", "company": "Fernglass Language (fictional)", "location": "Remote", "skills": ["python", "nlp", "tensorflow"], "description": "Improve search over support articles and review text quality."},
+    {"id": "J08", "title": "Frontend Developer", "company": "Pebblequay Travel (fictional)", "location": "Mumbai", "skills": ["javascript", "react", "git"], "description": "Create booking screens and improve accessibility."}
+  ]
+}

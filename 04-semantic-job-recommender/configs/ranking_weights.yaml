@@ -1,7 +1,0 @@
-# Equal starting weights. They have not been tuned.
-weights:
-  text_similarity: 0.2
-  skills: 0.2
-  title: 0.2
-  location: 0.2
-  experience: 0.2

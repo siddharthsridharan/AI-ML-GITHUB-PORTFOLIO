@@ -1,43 +1,67 @@
 import { useEffect, useState } from "react";
 
-import { getJson } from "./api/client.js";
-import ProfilePage from "./pages/ProfilePage.jsx";
-import RecommendationsPage from "./pages/RecommendationsPage.jsx";
-
-const TABS = [
-  { label: "Profile", Page: ProfilePage },
-  { label: "Recommendations", Page: RecommendationsPage },
-];
+import { getJson, postJson, remove } from "./api/client.js";
+import FindJobsPage from "./pages/FindJobsPage.jsx";
+import SavedJobsPage from "./pages/SavedJobsPage.jsx";
 
 export default function App() {
-  const [active, setActive] = useState(0);
-  const [status, setStatus] = useState("Checking API...");
+  const [tab, setTab] = useState("find");
+  const [skills, setSkills] = useState([]);
+  const [saved, setSaved] = useState([]);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    getJson("/health")
-      .then((health) => setStatus(`API is running. Build stage: ${health.stage}`))
-      .catch(() => setStatus("The API is not reachable. Start Flask on port 8000."));
+    Promise.all([getJson("/skills"), getJson("/jobs/saved")])
+      .then(([skillList, savedList]) => {
+        setSkills(skillList.skills);
+        setSaved(savedList.jobs);
+      })
+      .catch((problem) => setError(problem.message));
   }, []);
 
-  const { Page } = TABS[active];
+  const labels = Object.fromEntries(skills.map((skill) => [skill.id, skill.label]));
+
+  async function toggleSaved(job) {
+    try {
+      if (saved.some((item) => item.id === job.id)) await remove(`/jobs/saved/${job.id}`);
+      else await postJson("/jobs/saved", { job_id: job.id });
+      setSaved((await getJson("/jobs/saved")).jobs);
+      setError("");
+    } catch (problem) {
+      setError(problem.message);
+    }
+  }
+
+  const shared = { labels, saved, toggleSaved };
   return (
     <main>
-      <h1>Semantic Job Recommender</h1>
-      <p>Recommend relevant jobs from a user profile and explain why each one matches.</p>
-      <p role="status">{status}</p>
+      <h1>Job Recommender for Students</h1>
+      <p>Find jobs that match your skills, see why they match and practise what is missing.</p>
+      <p className="notice">All jobs and companies are fictional.</p>
       <nav>
-        {TABS.map(({ label }, index) => (
-          <button
-            key={label}
-            type="button"
-            aria-current={index === active ? "page" : undefined}
-            onClick={() => setActive(index)}
-          >
-            {label}
-          </button>
-        ))}
+        <button
+          type="button"
+          aria-current={tab === "find" ? "page" : undefined}
+          onClick={() => setTab("find")}
+        >
+          Find jobs
+        </button>
+        <button
+          type="button"
+          aria-current={tab === "saved" ? "page" : undefined}
+          onClick={() => setTab("saved")}
+        >
+          Saved jobs ({saved.length})
+        </button>
       </nav>
-      <Page />
+      {error && <p role="alert">{error}</p>}
+      {/* Both pages stay loaded, so results are kept when switching tabs. */}
+      <div hidden={tab !== "find"}>
+        <FindJobsPage skills={skills} {...shared} />
+      </div>
+      <div hidden={tab !== "saved"}>
+        <SavedJobsPage {...shared} />
+      </div>
     </main>
   );
 }

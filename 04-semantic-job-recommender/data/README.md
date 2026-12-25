@@ -1,28 +1,23 @@
 # Data
 
-**Status:** no data is included in this repository.
+`sample/jobs.json` contains **eight fictional job postings** made for this demo. The companies and jobs do not exist.
 
-## Source
+| Field | Meaning |
+|---|---|
+| `id` | Unique ID |
+| `title`, `company`, `location`, `description` | Job details |
+| `skills` | Skill IDs from `configs/skills.yaml` |
 
-Not chosen yet. Before downloading a dataset, record its URL, license, collection date and citation here. Do not scrape job sites that prohibit it.
+`processed/` holds the local list of saved jobs. Git ignores its contents.
 
-## Planned contract
+## Relevance labels
 
-| Field | Required | Notes |
-|---|---|---|
-| `job_id` | Yes | Unique identifier |
-| `title` | Yes | Job title |
-| `description` | Yes | Full description |
-| `skills` | No | Listed skills |
-| `location` | No | City, region or remote |
-| `min_experience_years` | No | Empty when the source does not say |
+No labels are included. To evaluate the ranking, create `labels/relevance.json` with choices made by people:
 
-The matching code definition is `src/job_recommender/schemas.py`.
+```json
+[
+  {"profile": {"skills": ["python", "sql"], "interests": ""}, "relevant": ["J01"]}
+]
+```
 
-## Folders
-
-- `raw/`: original files, never edited
-- `processed/`: generated files
-- `relevance_labels/`: format for evaluation labels
-
-Git ignores the contents of `raw/` and `processed/`.
+This line only shows the format. Real labels must be chosen before seeing the app's ranking.

@@ -1,35 +1,53 @@
-"""Data structures shared across the pipeline."""
+"""Data structures shared across the project."""
 
 from __future__ import annotations
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
-class Job(BaseModel):
-    """One job posting. Missing values stay empty instead of being guessed."""
+class Strict(BaseModel):
+    """Refuse unknown fields, so personal details are not accepted by accident."""
 
-    job_id: str
+    model_config = ConfigDict(extra="forbid")
+
+
+class Job(Strict):
+    """One job posting. Skills are IDs from configs/skills.yaml."""
+
+    id: str
     title: str
+    company: str
+    location: str
+    skills: list[str] = Field(min_length=1)
     description: str
-    skills: list[str] = Field(default_factory=list)
-    location: str | None = None
-    min_experience_years: float | None = Field(default=None, ge=0)
 
 
-class UserProfile(BaseModel):
-    """Job-related details and preferences supplied by the user."""
+class Profile(Strict):
+    """What a student can do and is interested in. No name or contact details are needed."""
 
-    skills: list[str] = Field(default_factory=list)
-    summary: str = ""
-    preferred_titles: list[str] = Field(default_factory=list)
-    preferred_locations: list[str] = Field(default_factory=list)
-    experience_years: float | None = Field(default=None, ge=0)
+    skills: list[str] = Field(default_factory=list, max_length=50)
+    interests: str = Field(default="", max_length=1000)
+
+
+class SkillGap(BaseModel):
+    """A job's skills, split by whether the student listed them."""
+
+    matching: list[str]
+    missing: list[str]
 
 
 class Recommendation(BaseModel):
     """A ranked job with its score and reasons."""
 
     job: Job
-    score: float
-    score_parts: dict[str, float] = Field(default_factory=dict)
-    reasons: list[str] = Field(default_factory=list)
+    similarity: float
+    gap: SkillGap
+    reasons: list[str]
+
+
+class Practice(BaseModel):
+    """A practice task and where it came from."""
+
+    skill: str
+    task: str
+    source: str

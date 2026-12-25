@@ -1,1 +1,1 @@
-"""Semantic Job Recommender."""
+"""Job Recommender for Students."""

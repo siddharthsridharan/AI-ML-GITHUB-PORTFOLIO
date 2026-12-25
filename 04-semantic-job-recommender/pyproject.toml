@@ -5,16 +5,14 @@ build-backend = "hatchling.build"
 [project]
 name = "semantic-job-recommender"
 version = "0.1.0"
-description = "Recommend relevant jobs from a user profile and explain why each one matches."
+description = "Match students with jobs, explain each match and suggest practice for missing skills."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Siddharth Sridharan" }]
 dependencies = [
     "flask>=3",
-    "joblib",
-    "numpy",
-    "pandas",
+    "httpx",
     "pydantic>=2",
     "pyyaml",
     "scikit-learn",
@@ -22,12 +20,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-embeddings = [
-    "sentence-transformers",
-]
 dev = [
-    "jupyterlab",
-    "matplotlib",
     "pytest",
     "pytest-cov",
     "ruff",

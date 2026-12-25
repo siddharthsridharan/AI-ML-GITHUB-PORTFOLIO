@@ -1,0 +1,75 @@
+# Each skill has an ID, a label, other names for it and a practice task.
+# "practice" is the built-in task shown when no AI model is used.
+skills:
+  python:
+    label: Python
+    aliases: [python]
+    practice: Write a script that reads a CSV file, removes duplicate rows and prints a summary. Check the totals by hand on a small file.
+  sql:
+    label: SQL
+    aliases: [sql, structured query language]
+    practice: Create two small related tables in SQLite. Write a query that joins them and counts rows per group, then check one group by hand.
+  excel:
+    label: Excel
+    aliases: [excel, spreadsheets]
+    practice: Build a pivot table from a small sales list. Check that its total matches the original rows.
+  data_visualization:
+    label: Data visualization
+    aliases: [data visualization, data visualisation, dashboarding, dashboards]
+    practice: Make one chart that answers a single question about a public dataset. Ask someone what they learn from it, then improve it.
+  pandas:
+    label: pandas
+    aliases: [pandas]
+    practice: Load a public CSV with pandas, handle its missing values and compare two groups. Write down each cleaning choice.
+  machine_learning:
+    label: Machine learning
+    aliases: [machine learning, predictive modelling, predictive modeling]
+    practice: Train a simple classifier on a public dataset and compare it with always guessing the most common class.
+  scikit_learn:
+    label: scikit-learn
+    aliases: [scikit-learn, scikit learn, sklearn]
+    practice: Build a scikit-learn pipeline with scaling and Logistic Regression. Test it with cross-validation.
+  nlp:
+    label: Natural language processing
+    aliases: [natural language processing, nlp, text analysis]
+    practice: Rank ten short texts against one search phrase with TF-IDF. Explain one result that looks wrong.
+  tensorflow:
+    label: TensorFlow
+    aliases: [tensorflow, keras]
+    practice: Train a small Keras network on a public image dataset. Plot training and validation results and explain any gap.
+  javascript:
+    label: JavaScript
+    aliases: [javascript]
+    practice: Build a web page that filters a list as the user types, without using a framework.
+  react:
+    label: React
+    aliases: [react, react.js, reactjs]
+    practice: Build a small React form that validates its input and shows a list of saved items.
+  flask:
+    label: Flask
+    aliases: [flask]
+    practice: Create a Flask API with one GET and one POST route. Add a test for invalid input.
+  java:
+    label: Java
+    aliases: [java]
+    practice: Write a Java program that models a library with books and loans. Add tests for borrowing an unavailable book.
+  docker:
+    label: Docker
+    aliases: [docker, containers]
+    practice: Put a small web app in a Docker container and run it on another port.
+  kubernetes:
+    label: Kubernetes
+    aliases: [kubernetes, k8s]
+    practice: Run a small container on a local Kubernetes cluster, then scale it to two copies.
+  linux:
+    label: Linux
+    aliases: [linux]
+    practice: Write a shell script that finds the five largest files in a folder.
+  testing:
+    label: Software testing
+    aliases: [software testing, automated testing, unit testing]
+    practice: Choose one function you wrote. Add tests for normal, empty and invalid input.
+  git:
+    label: Git
+    aliases: [git, version control]
+    practice: Create a branch, make a conflicting change on purpose and resolve the conflict.

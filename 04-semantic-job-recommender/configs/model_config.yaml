@@ -1,8 +1,0 @@
-# Starting settings, not tuned values.
-tfidf:
-  ngram_range: [1, 2]
-  min_df: 1
-embeddings:
-  # Check the model's license before use.
-  model_name: sentence-transformers/all-MiniLM-L6-v2
-  batch_size: 32

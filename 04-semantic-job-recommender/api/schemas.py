@@ -1,22 +1,31 @@
 """Request models used to validate API input."""
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from job_recommender.schemas import Profile, Strict
 
 
-class RecommendationRequest(BaseModel):
-    """User details needed for recommendations."""
+class RecommendRequest(Profile):
+    """A profile and the number of jobs to return."""
 
-    skills: list[str] = Field(min_length=1)
-    summary: str = ""
-    preferred_titles: list[str] = Field(default_factory=list)
-    preferred_locations: list[str] = Field(default_factory=list)
-    experience_years: float | None = Field(default=None, ge=0)
-    top_k: int = Field(default=10, ge=1, le=50)
+    limit: int = Field(default=5, ge=1, le=20)
 
 
-class FeedbackRequest(BaseModel):
-    """Feedback on one recommendation."""
+class GapRequest(Strict):
+    """Compare chosen skills with one job."""
 
-    session_id: str
+    skills: list[str] = Field(max_length=50)
     job_id: str
-    relevant: bool
+
+
+class PracticeRequest(Strict):
+    """Ask for a practice task."""
+
+    skill: str
+    use_ai: bool = False
+
+
+class SaveRequest(Strict):
+    """Save one job."""
+
+    job_id: str

@@ -1,4 +1,4 @@
-.PHONY: install lint test api frontend download-data build-index recommend evaluate
+.PHONY: install lint test api frontend recommend evaluate
 
 install:
 	python -m pip install -e ".[dev]"
@@ -16,12 +16,6 @@ api:
 
 frontend:
 	cd frontend && npm run dev
-
-download-data:
-	python scripts/download_data.py
-
-build-index:
-	python scripts/build_index.py
 
 recommend:
 	python scripts/recommend.py

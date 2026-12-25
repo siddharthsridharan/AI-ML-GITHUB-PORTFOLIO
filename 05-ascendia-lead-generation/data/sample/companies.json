@@ -1,0 +1,54 @@
+{
+  "notice": "FICTIONAL DEMO DATA. These companies do not exist. Any similarity to a real company is accidental.",
+  "companies": [
+    {
+      "id": "A01",
+      "name": "Harbourline Structures Ltd",
+      "website": "https://harbourline.example",
+      "origin": "fictional_sample",
+      "sources": [
+        {"id": "A01-S1", "text": "Harbourline provides structural engineering for schools and footbridges."},
+        {"id": "A01-S2", "text": "Our office is in Leeds, United Kingdom."}
+      ]
+    },
+    {
+      "id": "A02",
+      "name": "Harbourline Structures",
+      "website": "www.harbourline.example",
+      "origin": "fictional_sample",
+      "sources": [
+        {"id": "A02-S1", "text": "Harbourline offers structural engineering. Our office is in Leeds, UK."}
+      ]
+    },
+    {
+      "id": "A03",
+      "name": "Northmere Design Studio",
+      "website": "https://northmere.example",
+      "origin": "fictional_sample",
+      "sources": [
+        {"id": "A03-S1", "text": "Northmere specialises in structural design for timber buildings."},
+        {"id": "A03-S2", "text": "We have completed projects for customers in the United Kingdom."}
+      ]
+    },
+    {
+      "id": "A04",
+      "name": "Quillmark Engineers",
+      "website": "https://quillmark.example",
+      "origin": "fictional_sample",
+      "sources": [
+        {"id": "A04-S1", "text": "Quillmark delivers structural engineering. Our head office is in Bristol, UK."},
+        {"id": "A04-S2", "text": "Head office: Austin, United States."}
+      ]
+    },
+    {
+      "id": "A05",
+      "name": "Pebblewick Business Services",
+      "website": "https://pebblewick.example",
+      "origin": "fictional_sample",
+      "sources": [
+        {"id": "A05-S1", "text": "Pebblewick provides payroll and bookkeeping."},
+        {"id": "A05-S2", "text": "Our office is in London, UK."}
+      ]
+    }
+  ]
+}

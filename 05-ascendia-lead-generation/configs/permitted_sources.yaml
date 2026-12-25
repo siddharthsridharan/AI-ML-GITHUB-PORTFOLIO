@@ -1,6 +1,4 @@
-# Sources are blocked unless listed here with a completed terms review.
-default_action: deny
-sources:
-  - name: supplied_csv
-    type: local_file
-    allowed: true
+# Every company record must name where it came from. Anything not listed is refused.
+permitted_origins:
+  fictional_sample: Made-up records included with this project
+  supplied_by_user: Text the user has permission to process

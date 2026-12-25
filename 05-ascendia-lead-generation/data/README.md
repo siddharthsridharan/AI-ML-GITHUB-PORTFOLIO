@@ -1,31 +1,16 @@
 # Data
 
-**Status:** no data is included in this repository.
+`sample/companies.json` contains **five fictional companies** made for this demo. They do not exist. Their websites use `.example`, a web ending reserved for examples.
 
-## Rules
+| Field | Meaning |
+|---|---|
+| `id` | Unique ID within the file |
+| `name`, `website` | Company name and web address |
+| `origin` | Where the record came from; it must be listed in `configs/permitted_sources.yaml` |
+| `sources` | Source text, each with its own ID |
 
-- Never commit real contact details, scraped data or records from the internship.
-- Any future demo records must be synthetic, clearly labelled and approved for this project.
-- Use only sources allowed by their terms, robots rules and applicable law.
-- Never bypass a login, rate limit or access control.
+There are no fields for people, email addresses or phone numbers. Records with unknown fields are refused.
 
-## Planned contract
+`processed/` holds the local database. Git ignores its contents.
 
-| Field | Required | Notes |
-|---|---|---|
-| `company_name` | Yes | Original name is kept for review |
-| `source` | Yes | Where the record came from |
-| `industry` | No | Supplied or predicted |
-| `size` | No | Kept as given by the source |
-| `location` | No | Standardized separately |
-| `website`, `email`, `phone` | No | Business contact details only |
-
-The matching code definition is `src/leadgen/schemas.py`.
-
-## Folders
-
-- `input/`: supplied CSV files
-- `processed/`: generated files
-- `exports/`: Excel exports
-
-Git ignores the contents of all three folders.
+Never commit real leads, contact details or internship records.

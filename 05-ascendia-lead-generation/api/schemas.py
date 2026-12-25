@@ -1,24 +1,19 @@
-"""Request and response models for the API."""
+"""Request models used to validate API input."""
 
-from pydantic import BaseModel, Field
+from pydantic import Field
 
-
-class HealthResponse(BaseModel):
-    """Service status."""
-
-    status: str
-    project: str
-    stage: str
+from leadgen.schemas import Brief, Company, Strict
 
 
-class ImportRequest(BaseModel):
-    """Company rows supplied by the user."""
+class ResearchRequest(Brief):
+    """Start research. Leave ``companies`` out to use the fictional sample."""
 
-    records: list[dict[str, str | None]] = Field(min_length=1)
+    planner: str = "rules"
+    companies: list[Company] | None = Field(default=None, min_length=1, max_length=200)
 
 
-class ReviewDecision(BaseModel):
+class Decision(Strict):
     """A person's decision about one lead."""
 
-    approved: bool
-    reviewer_id: str
+    reviewer: str = Field(min_length=1, max_length=80, pattern=r"\S")
+    note: str = Field(default="", max_length=500)

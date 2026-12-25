@@ -5,32 +5,23 @@ build-backend = "hatchling.build"
 [project]
 name = "ascendia-lead-generation"
 version = "0.1.0"
-description = "Organize company records into scored, deduplicated leads ready for human review."
+description = "Check company claims against source text, then let a person approve each lead."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Siddharth Sridharan" }]
 dependencies = [
-    "email-validator",
-    "fastapi",
+    "flask>=3",
     "httpx",
-    "joblib",
-    "numpy",
     "openpyxl",
-    "pandas",
-    "phonenumbers",
     "pydantic>=2",
     "pyyaml",
-    "rapidfuzz",
-    "scikit-learn",
     "streamlit",
-    "uvicorn",
+    "waitress",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "jupyterlab",
-    "matplotlib",
     "pytest",
     "pytest-cov",
     "ruff",

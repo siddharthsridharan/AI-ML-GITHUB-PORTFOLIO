@@ -1,13 +1,14 @@
 # Methodology
 
-This is the planned approach. No experiments have been run.
+1. **Origin.** Each record must come from a permitted origin.
+2. **Duplicates.** Web addresses are reduced to a domain. Names are compared without endings such as Ltd.
+3. **Service.** A sentence counts when it contains a known phrase and no word such as "not", "former" or "planning".
+4. **Office.** A sentence counts only when a place follows wording such as "office in" or "head office:". Customers in a country do not count.
+5. **Decision.** Two different office countries are a conflict. A missing fact, or an office in the wrong country, is not enough evidence. Otherwise a person reviews the lead.
+6. **Summary.** It is built from quotes, so it cannot add new claims.
 
-1. Check that each source is permitted before processing it.
-2. Keep original values beside normalized values.
-3. Compare exact-name matching with fuzzy entity resolution on labelled pairs.
-4. Compare a keyword baseline with TF-IDF and Logistic Regression for industry classification.
-5. Split labelled data by company so duplicates do not cross train and test sets.
-6. Report macro F1 for classification, and precision, recall and F1 for duplicate matching.
-7. Send low-confidence records to human review. Export only approved records.
+## What has been tested
 
-Deep learning is not planned unless simple text models prove insufficient on labelled data.
+The automated tests cover the five sample companies, tricky sentences, forbidden planner choices, the step limit, review rules and the Excel file.
+
+These tests show that the code follows its rules. They do **not** measure accuracy on real companies. That would need separate text, labelled by people who did not write the rules.

@@ -1,0 +1,10 @@
+# Phrases that count as evidence. Matching for services ignores case.
+services:
+  structural engineering: [structural engineering, structural design]
+  civil engineering: [civil engineering, civil works]
+  architecture: [architectural design, architecture services]
+# Matching for places uses exact case, so "us" is not read as "US".
+countries:
+  United Kingdom: [United Kingdom, UK, London, Leeds, Bristol, Manchester]
+  United States: [United States, USA, US, Austin, Boston, Chicago]
+  India: [India, Chennai, Bengaluru, Mumbai]

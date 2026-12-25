@@ -1,4 +1,4 @@
-.PHONY: install lint test api frontend run-pipeline train-classifier evaluate
+.PHONY: install lint test api frontend demo
 
 install:
 	python -m pip install -e ".[dev]"
@@ -11,16 +11,10 @@ test:
 	pytest
 
 api:
-	uvicorn api.main:app --reload
+	flask --app api.main run --port 8000
 
 frontend:
 	streamlit run frontend/streamlit_app.py
 
-run-pipeline:
-	python scripts/run_pipeline.py
-
-train-classifier:
-	python scripts/train_classifier.py
-
-evaluate:
-	python scripts/evaluate.py
+demo:
+	python scripts/run_demo.py

@@ -17,15 +17,10 @@ htmlcov/
 !.env.example
 .streamlit/secrets.toml
 
-# Data and trained models: ignored so private files are not committed by accident
-data/input/*
-!data/input/.gitkeep
+# Leads and exports: ignored so private files are not committed by accident
 data/processed/*
 !data/processed/.gitkeep
-data/exports/*
-!data/exports/.gitkeep
-artifacts/*
-!artifacts/.gitkeep
+*.xlsx
 
 # Editor and OS
 .vscode/

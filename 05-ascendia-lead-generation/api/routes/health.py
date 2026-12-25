@@ -1,17 +1,14 @@
 """Health-check endpoint."""
 
-from typing import Annotated, Any
+from flask import Blueprint, jsonify
 
-from fastapi import APIRouter, Depends
+from leadgen.config import load_config
 
-from api.dependencies import get_config
-from api.schemas import HealthResponse
-
-router = APIRouter(tags=["health"])
+blueprint = Blueprint("health", __name__)
 
 
-@router.get("/health")
-def health(config: Annotated[dict[str, Any], Depends(get_config)]) -> HealthResponse:
-    """Confirm the service is running and report the build stage."""
-    project = config["project"]
-    return HealthResponse(status="ok", project=project["name"], stage=project["stage"])
+@blueprint.get("/health")
+def health():
+    """Confirm the service is running."""
+    project = load_config()["project"]
+    return jsonify(status="ok", project=project["name"], stage=project["stage"])

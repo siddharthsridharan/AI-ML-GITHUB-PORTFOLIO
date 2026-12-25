@@ -2,22 +2,20 @@
 
 ## Allowed
 
-- CSV files the user has permission to process
-- Sources listed in `configs/permitted_sources.yaml` after their terms are reviewed
-- Synthetic demo records that are clearly labelled
+- The included fictional records
+- Text you have permission to process, marked `supplied_by_user`
 
 ## Not allowed
 
 - Real leads or internship records in Git
 - Data from behind a login, or collected against a site's rules
-- Bypassing rate limits or access controls
-- Describing a contact as verified after only a format check
+- Personal contact details
 
-## Requirements for the planned system
+## What the project does
 
-- Record the source of every company.
-- Collect only the business fields that are needed.
-- Support correction and deletion requests.
-- Export only records approved by a person.
+- Refuses records without a permitted origin
+- Refuses unknown fields, such as an email address
+- Keeps the source of every quote
+- Exports only leads approved by a person
 
-These requirements guide the work ahead. They are not all implemented yet.
+It cannot detect personal details written inside source text, so check your text first. To delete all saved runs, stop the API and delete `data/processed/leads.db`.

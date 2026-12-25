@@ -1,1 +1,1 @@
-"""B2B Lead Research Pipeline."""
+"""B2B Lead Research Assistant."""

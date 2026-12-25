@@ -1,18 +1,39 @@
-"""FastAPI application. Run with: uvicorn api.main:app --reload"""
+"""Flask application. Run with: flask --app api.main run --port 8000"""
 
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from __future__ import annotations
 
-from api.routes import export, health, leads, review
+from pathlib import Path
 
-app = FastAPI(title="B2B Lead Research Pipeline API", version="0.1.0")
+from flask import Flask, jsonify
+from pydantic import ValidationError
+
+from api.routes import health, leads, research
+from leadgen.config import PROJECT_ROOT, load_config
+from leadgen.errors import LeadError
+from leadgen.storage.lead_store import LeadStore
 
 
-@app.exception_handler(NotImplementedError)
-async def not_implemented(_: Request, exc: NotImplementedError) -> JSONResponse:
-    """Report unbuilt features as HTTP 501 instead of a generic server error."""
-    return JSONResponse(status_code=501, content={"detail": str(exc) or "Not implemented"})
+def create_app(database: Path | None = None) -> Flask:
+    """Build the application. Tests pass their own database file."""
+    app = Flask(__name__)
+    app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
+    path = database or PROJECT_ROOT / load_config()["paths"]["database"]
+    app.extensions["store"] = LeadStore(path)
+    for module in (health, research, leads):
+        app.register_blueprint(module.blueprint, url_prefix="/api")
+
+    @app.errorhandler(ValidationError)
+    def invalid_input(exc: ValidationError):
+        """Explain which input fields are wrong."""
+        errors = exc.errors(include_url=False, include_context=False, include_input=False)
+        return jsonify(detail=errors), 422
+
+    @app.errorhandler(LeadError)
+    def lead_error(exc: LeadError):
+        """Return a clear message for known problems."""
+        return jsonify(detail=str(exc)), exc.status_code
+
+    return app
 
 
-for module in (health, leads, review, export):
-    app.include_router(module.router, prefix="/api")
+app = create_app()

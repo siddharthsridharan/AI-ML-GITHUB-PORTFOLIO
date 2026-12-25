@@ -1,42 +1,36 @@
 # Architecture
 
-This is the planned design. See the README roadmap for what is built.
-
 ```mermaid
-flowchart LR
-    A[Supplied CSV or permitted source] --> B[Check source policy]
-    B --> C[Extract and normalize]
-    C --> D[Validate formats]
-    D --> E[Remove duplicates]
-    E --> F[Classify industry]
-    F --> G[Score lead]
-    G --> H[Human review]
-    H --> I[Excel export]
+flowchart TD
+    A[Company records] --> B[Check origin]
+    B --> C{Duplicate?}
+    C -- Yes --> D[Mark as duplicate]
+    C -- No --> E[Planner picks next check]
+    E --> F[Python finds exact quotes]
+    F --> E
+    F --> G{Evidence}
+    G -- Missing --> H[Needs evidence]
+    G -- Disagrees --> I[Conflict]
+    G -- Complete --> J[Human review]
+    J -- Approve --> K[Excel export]
+    J -- Reject --> L[Closed]
 ```
-
-## Components
 
 | Location | Responsibility |
 |---|---|
-| `src/leadgen/discovery` | Load CSV files and enforce the source policy |
-| `src/leadgen/extraction` | Extract company and business contact fields |
-| `src/leadgen/normalization` | Standardize names and locations |
-| `src/leadgen/validation` | Check email and phone formats |
-| `src/leadgen/deduplication` | Find likely duplicate companies |
-| `src/leadgen/enrichment` | Combine permitted company details |
-| `src/leadgen/features` | Build text and pair features |
-| `src/leadgen/nlp` | Classify industries and tag descriptions |
-| `src/leadgen/scoring` | Score completeness and confidence |
-| `src/leadgen/evaluation` | Measure classification and matching |
-| `src/leadgen/genai` | Optional grounded company summary |
-| `src/leadgen/review` | Queue uncertain records for people |
-| `src/leadgen/export` | Export approved records |
-| `api` | HTTP interface |
-| `frontend` | Streamlit interface |
+| `src/leadgen/sources` | Load records and check their origin |
+| `src/leadgen/evidence` | Find duplicates and exact quotes |
+| `src/leadgen/agent/planner.py` | Choose the next check |
+| `src/leadgen/agent/workflow.py` | Limit steps and decide the result |
+| `src/leadgen/storage` | Save runs and human decisions in SQLite |
+| `src/leadgen/export` | Create the Excel file |
+| `api` | Flask API |
+| `frontend` | Streamlit dashboard |
 
-## Principles
+## Safety choices
 
-- Training and inference share the same preprocessing code.
-- Settings live in `configs/`, not in the code.
-- The interface calls the API, so there is only one inference path.
-- Core features run without an LLM.
+- **The planner only returns a name from a list.** Anything else is refused and the rules take over.
+- **The planner never sees company text.** Instructions hidden in a source cannot reach the AI model.
+- **There is a step limit.** An unfinished check leads to "not enough evidence", never approval.
+- **Approval is checked in the database update.** Two reviewers cannot both decide on one lead.
+- **Export checks approval again.** Text that looks like an Excel formula is made harmless.

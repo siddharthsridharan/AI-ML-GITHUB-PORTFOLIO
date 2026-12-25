@@ -1,80 +1,96 @@
-# Health Risk Prediction
+# Chest X-ray Image Classification
 
-An educational prototype for estimating health risk from documented tabular data.
+Train a small convolutional neural network (CNN) on public X-ray images, then test whether its results hold up on new ones.
 
-> **Status: project skeleton (Milestone A).** The structure, configuration and health-check endpoint work. Data processing, models, evaluation and GenAI features are not implemented. No model has been trained.
+> **Status: working demo.** It runs locally and has not been deployed.
+>
+> **For education only.** This is not a medical tool. It cannot diagnose anyone or estimate a person's risk of disease.
+>
+> This is a new project with public data. Its results are separate from Siddharth's 2024 academic project on medical images.
 
-> **Medical notice:** This is an educational prototype. It is not a medical device, does not diagnose disease and does not give treatment advice. See [docs/medical_disclaimer.md](docs/medical_disclaimer.md).
+![Results page comparing validation and test images](docs/images/results.png)
 
-## Problem and intended users
+## Problem
 
-Accuracy alone can hide serious problems in health models, such as missed cases, poor calibration or uneven results across groups. This project aims to show how to evaluate a risk model responsibly, one documented condition at a time. It is intended for students and reviewers of machine learning work, not for patients or clinicians.
+A model can look excellent during development and still fail on new data. This project measures that gap. It sorts tiny chest X-ray images into two groups, **normal** and **pneumonia**, using labels from a public dataset.
 
-## Planned features
+## Results
 
-- One configuration file per condition
-- Logistic Regression, Decision Tree and Random Forest compared with a baseline
-- Class imbalance handling, calibration and threshold selection
-- Recall, precision, F1, ROC-AUC, PR-AUC and subgroup checks
-- Optional health information explainer that cites approved sources
-- Separate optional CNN experiment, only if a suitable licensed image dataset is found
+Every choice was made with 516 validation images. The 624 test images were scored only after the design was final.
 
-## Architecture
+| Model | Validation balanced accuracy | Test balanced accuracy | Test false alarms (of 234) | Test pneumonia missed (of 390) |
+|---|---:|---:|---:|---:|
+| Always answer "pneumonia" | 0.500 | 0.500 | 234 | 0 |
+| Logistic regression | 0.953 | **0.830** | **73** | 11 |
+| CNN, run 1 (shown in the dashboard) | 0.956 | 0.813 | 84 | 6 |
+| CNN, range over 5 runs | 0.951–0.961 | 0.805–0.826 | 78–87 | **6–7** |
+
+- **The score drops sharply on the test images.** The CNN still finds 98% of pneumonia images but wrongly flags 36% of normal ones.
+- **The CNN did not beat the simple model overall.** It missed fewer pneumonia images but raised more false alarms.
+- **The model can be very sure and wrong.** In 39 of its 84 false alarms, the score was above 0.9.
+
+**Balanced accuracy** is the average share of each group that is recognised. Plain accuracy would be misleading here: always answering "pneumonia" gives 62.5% on the test images.
+
+## Features
+
+- Checks the downloaded file and removes repeated images
+- Trains the CNN five times to see how much luck matters
+- Explains each layer and shows the training history
+- Lets you try images from the public test set
+- Shows the model's mistakes, largest first
+
+## How it works
 
 ```mermaid
-flowchart LR
-    A[Condition dataset] --> B[Validate and split]
-    B --> C[Preprocess and handle imbalance]
-    C --> D[Train and calibrate]
-    D --> E[Metrics and subgroup checks]
-    D --> F[Risk predictor]
-    F --> G[FastAPI]
-    G --> H[Streamlit]
-    K[Approved documents] -.-> R[Optional cited RAG]
-    R -.-> G
+flowchart TD
+    A[PneumoniaMNIST] --> B[Check file, scale pixels, remove copies]
+    B --> C[4,690 training images]
+    B --> D[516 validation images]
+    B --> E[624 test images]
+    C --> F[Train CNN and logistic regression]
+    D --> G[Choose when to stop]
+    F --> G
+    G --> H[Final test]
+    E --> H
+    H --> I[Streamlit dashboard]
 ```
 
-See [docs/architecture.md](docs/architecture.md) for what each part does.
+| CNN step | Purpose |
+|---|---|
+| Convolution (16, then 32 filters) with ReLU | Find small patterns anywhere in the image |
+| Max pooling after each convolution | Shrink the image and keep the strongest signals |
+| Dropout (30%) | Reduce overfitting |
+| Dense layer with softmax | Give one score per group |
 
-## Data
-
-No data is included. The proposed first dataset is UCI Heart Disease. See [data/README.md](data/README.md).
+The network learns 7,938 values. More detail: [methodology](docs/methodology.md) and [model card](reports/model_card.md).
 
 ## Tech stack
 
-- **Data and ML:** pandas, NumPy, scikit-learn
-- **Explainability:** SHAP (optional extra)
-- **Deep learning:** TensorFlow (optional, only for the separate image experiment)
-- **API:** FastAPI, Pydantic
-- **Interface:** Streamlit
+- **Deep learning:** TensorFlow, Keras
+- **Baseline and metrics:** scikit-learn, NumPy
+- **Dashboard:** Streamlit, Plotly
 - **Quality:** pytest, Ruff, GitHub Actions
 
-## Setup
+## Set up
 
-Requires Python 3.12 or newer. Commands are for Windows PowerShell; on macOS or Linux, activate with `source .venv/bin/activate`.
+Requires Python 3.12 or newer. These commands are for Windows PowerShell; on macOS or Linux, activate with `source .venv/bin/activate`.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
+pip install -r requirements-dev.txt
+pip install --no-deps -e .
+python scripts/download_data.py
+python scripts/train.py      # about 3 minutes on a laptop, no GPU needed
+python scripts/evaluate.py
 ```
 
-For the exact pinned versions, run `pip install -r requirements-dev.txt` and then `pip install --no-deps -e .`.
-
-Optional extras, only needed for later milestones:
-
-```powershell
-pip install -e ".[explain]"   # SHAP explanations
-pip install -e ".[vision]"   # separate CNN experiment
-```
+Training gives the same result each time on one computer. Figures may differ slightly on another.
 
 ## Run
 
 ```powershell
-# Terminal 1: API at http://localhost:8000/api/health
-uvicorn api.main:app --reload
-
-# Terminal 2: interface at http://localhost:8501
+# Dashboard at http://localhost:8501
 streamlit run frontend/streamlit_app.py
 ```
 
@@ -85,31 +101,23 @@ pytest
 ruff check .
 ```
 
-Skipped tests describe planned behaviour that is not built yet.
+## Limitations
 
-## Results
+- The images are only 28 x 28 pixels. Much of the detail in a real X-ray is lost.
+- The images come from children at one medical centre, so results may not apply to anyone else.
+- The dataset file has no patient IDs. Images of one patient could be in both training and validation, which would make validation look too good.
+- The cause of the test drop has not been proven. See [methodology](docs/methodology.md#why-is-the-test-score-lower) for possible reasons.
+- The score is not the chance that someone is ill.
+- The dashboard does not accept uploads, so nobody can mistake it for a health check.
 
-Not yet evaluated. This section will compare each model with the baseline using measured results.
+## Next steps
 
-## Screenshots
+- Use the original images, keeping each patient in one group only
+- Compare the 28-pixel images with the larger 64-pixel version
+- Set the decision threshold on validation images, then check it on a new test set
 
-None yet. They will be added once the interface works.
+## Data and license
 
-## Limitations and responsible use
+Data: [PneumoniaMNIST](https://medmnist.com/) from MedMNIST v2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is downloaded, not included. See [data/README.md](data/README.md) for citations.
 
-- This is an educational prototype. It is not a medical device, does not diagnose disease and does not give treatment advice.
-- Public datasets may be old, small and unrepresentative of today's patients.
-- Subgroup results can be unreliable when groups are small.
-- A risk score describes patterns in a dataset, not an individual's true risk.
-
-## Roadmap
-
-- [x] **A:** skeleton, environment and planned data contract
-- [ ] **B:** exploratory analysis, preprocessing and baseline
-- [ ] **C:** advanced methods, evaluation and explainability
-- [ ] **D:** API, interface and optional GenAI feature
-- [ ] **E:** full tests, documentation and final review
-
-## License
-
-Code: [MIT](LICENSE). Datasets keep their own licenses.
+Code: [MIT](LICENSE).

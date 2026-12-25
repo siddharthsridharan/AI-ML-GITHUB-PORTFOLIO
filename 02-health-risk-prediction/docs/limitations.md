@@ -1,8 +1,9 @@
 # Limitations
 
-- This is an educational prototype. It is not a medical device, does not diagnose disease and does not give treatment advice.
-- Public datasets may be old, small and unrepresentative of today's patients.
-- Subgroup results can be unreliable when groups are small.
-- A risk score describes patterns in a dataset, not an individual's true risk.
+The main limits are in the [README](../README.md#limitations). In addition:
 
-Measured failure cases will be added after evaluation.
+- Only exact copies were removed. Near-copies may remain.
+- Results by age, sex or severity cannot be checked, because the file does not include them.
+- Bacterial and viral pneumonia share one label.
+- Five runs show how much the random start matters. They do not show how much results would change with other patients.
+- The scores have not been checked for calibration.

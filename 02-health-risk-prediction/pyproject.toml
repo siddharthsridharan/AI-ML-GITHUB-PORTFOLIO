@@ -5,36 +5,24 @@ build-backend = "hatchling.build"
 [project]
 name = "health-risk-prediction"
 version = "0.1.0"
-description = "An educational prototype for estimating health risk from documented tabular data."
+description = "Classify small public chest X-ray images with a CNN. For education only."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Siddharth Sridharan" }]
 dependencies = [
-    "fastapi",
     "httpx",
     "joblib",
-    "matplotlib",
     "numpy",
-    "pandas",
-    "pydantic>=2",
+    "plotly",
     "pyyaml",
     "scikit-learn",
     "streamlit",
-    "uvicorn",
+    "tensorflow",
 ]
 
 [project.optional-dependencies]
-explain = [
-    "shap",
-]
-vision = [
-    "pillow",
-    "tensorflow",
-]
 dev = [
-    "jupyterlab",
-    "matplotlib",
     "pytest",
     "pytest-cov",
     "ruff",

@@ -1,12 +1,15 @@
-"""Download a condition's dataset after its license is confirmed.
+"""Download PneumoniaMNIST (CC BY 4.0)."""
 
-Status: not implemented (Milestone B).
-"""
+from health_risk.config import PROJECT_ROOT, load_config
+from health_risk.data.load_data import download
 
 
 def main() -> None:
-    """Run the script."""
-    raise SystemExit("scripts/download_data.py is not implemented yet (Milestone B).")
+    """Download the configured file and check its contents."""
+    config = load_config()
+    path = PROJECT_ROOT / config["paths"]["data"]
+    download(config["dataset"]["url"], config["dataset"]["sha256"], path)
+    print(f"Saved {path}")
 
 
 if __name__ == "__main__":

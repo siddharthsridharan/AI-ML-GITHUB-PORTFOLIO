@@ -1,38 +1,18 @@
 # Architecture
 
-This is the planned design. See the README roadmap for what is built.
-
-```mermaid
-flowchart LR
-    A[Condition dataset] --> B[Validate and split]
-    B --> C[Preprocess and handle imbalance]
-    C --> D[Train and calibrate]
-    D --> E[Metrics and subgroup checks]
-    D --> F[Risk predictor]
-    F --> G[FastAPI]
-    G --> H[Streamlit]
-    K[Approved documents] -.-> R[Optional cited RAG]
-    R -.-> G
-```
-
-## Components
-
 | Location | Responsibility |
 |---|---|
-| `src/health_risk/data` | Load, validate and split each condition's dataset |
-| `src/health_risk/features` | Preprocess, build features and handle imbalance |
-| `src/health_risk/models` | Train, calibrate, choose thresholds and save models |
-| `src/health_risk/evaluation` | Metrics, plots, subgroup checks and error analysis |
-| `src/health_risk/explainability` | Explain model features |
-| `src/health_risk/inference` | Estimate risk with a saved model |
-| `src/health_risk/genai` | Optional health information with citations |
-| `vision_extension` | Separate optional CNN experiment |
-| `api` | HTTP interface |
-| `frontend` | Streamlit interface |
+| `src/health_risk/data` | Download, check and prepare images |
+| `src/health_risk/models` | CNN and logistic regression |
+| `src/health_risk/evaluation` | Metrics |
+| `src/health_risk/inference` | Load a saved CNN and score images |
+| `scripts` | Download, train and evaluate |
+| `reports` | Training history, results and model card |
+| `frontend` | Streamlit dashboard |
 
-## Principles
+## Main decisions
 
-- Training and inference share the same preprocessing code.
-- Settings live in `configs/`, not in the code.
-- The interface calls the API, so there is only one inference path.
-- Core features run without an LLM.
+- **Training never uses the test images.** Only `scripts/evaluate.py` scores them.
+- **There is no web API.** The dashboard is the only user of the model, so it loads the model directly.
+- **Data and trained models stay out of Git.** Both can be recreated with the scripts.
+- **Settings are in `configs/config.yaml`.**

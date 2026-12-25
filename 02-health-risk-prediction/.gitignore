@@ -17,11 +17,9 @@ htmlcov/
 !.env.example
 .streamlit/secrets.toml
 
-# Data and trained models: ignored so private files are not committed by accident
+# Downloaded data and trained models
 data/raw/*
 !data/raw/.gitkeep
-data/processed/*
-!data/processed/.gitkeep
 artifacts/*
 !artifacts/.gitkeep
 

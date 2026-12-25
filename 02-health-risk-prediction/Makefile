@@ -1,4 +1,4 @@
-.PHONY: install lint test api frontend download-data train evaluate build-rag-index
+.PHONY: install lint test download-data train evaluate frontend
 
 install:
 	python -m pip install -e ".[dev]"
@@ -10,12 +10,6 @@ lint:
 test:
 	pytest
 
-api:
-	uvicorn api.main:app --reload
-
-frontend:
-	streamlit run frontend/streamlit_app.py
-
 download-data:
 	python scripts/download_data.py
 
@@ -25,5 +19,5 @@ train:
 evaluate:
 	python scripts/evaluate.py
 
-build-rag-index:
-	python scripts/build_rag_index.py
+frontend:
+	streamlit run frontend/streamlit_app.py

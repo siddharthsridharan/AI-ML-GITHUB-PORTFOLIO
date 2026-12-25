@@ -1,0 +1,207 @@
+{
+  "images": {
+    "train": [
+      1213,
+      3477
+    ],
+    "val": [
+      135,
+      381
+    ],
+    "test": [
+      234,
+      390
+    ]
+  },
+  "dashboard_seed": 42,
+  "val": {
+    "always_pneumonia": {
+      "balanced_accuracy": 0.5,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "precision": 0.7384,
+      "f1": 0.8495,
+      "accuracy": 0.7384,
+      "roc_auc": 0.5,
+      "true_normal": 0,
+      "false_alarms": 135,
+      "missed_pneumonia": 0,
+      "found_pneumonia": 381
+    },
+    "logistic_regression": {
+      "balanced_accuracy": 0.9528,
+      "sensitivity": 0.9501,
+      "specificity": 0.9556,
+      "precision": 0.9837,
+      "f1": 0.9666,
+      "accuracy": 0.9516,
+      "roc_auc": 0.9913,
+      "true_normal": 129,
+      "false_alarms": 6,
+      "missed_pneumonia": 19,
+      "found_pneumonia": 362
+    },
+    "cnn": {
+      "42": {
+        "balanced_accuracy": 0.9562,
+        "sensitivity": 0.979,
+        "specificity": 0.9333,
+        "precision": 0.9764,
+        "f1": 0.9777,
+        "accuracy": 0.9671,
+        "roc_auc": 0.9939,
+        "true_normal": 126,
+        "false_alarms": 9,
+        "missed_pneumonia": 8,
+        "found_pneumonia": 373
+      },
+      "43": {
+        "balanced_accuracy": 0.961,
+        "sensitivity": 0.9738,
+        "specificity": 0.9481,
+        "precision": 0.9815,
+        "f1": 0.9776,
+        "accuracy": 0.9671,
+        "roc_auc": 0.9942,
+        "true_normal": 128,
+        "false_alarms": 7,
+        "missed_pneumonia": 10,
+        "found_pneumonia": 371
+      },
+      "44": {
+        "balanced_accuracy": 0.9509,
+        "sensitivity": 0.9685,
+        "specificity": 0.9333,
+        "precision": 0.9762,
+        "f1": 0.9723,
+        "accuracy": 0.9593,
+        "roc_auc": 0.9939,
+        "true_normal": 126,
+        "false_alarms": 9,
+        "missed_pneumonia": 12,
+        "found_pneumonia": 369
+      },
+      "45": {
+        "balanced_accuracy": 0.9572,
+        "sensitivity": 0.9738,
+        "specificity": 0.9407,
+        "precision": 0.9789,
+        "f1": 0.9763,
+        "accuracy": 0.9651,
+        "roc_auc": 0.9954,
+        "true_normal": 127,
+        "false_alarms": 8,
+        "missed_pneumonia": 10,
+        "found_pneumonia": 371
+      },
+      "46": {
+        "balanced_accuracy": 0.9599,
+        "sensitivity": 0.979,
+        "specificity": 0.9407,
+        "precision": 0.979,
+        "f1": 0.979,
+        "accuracy": 0.969,
+        "roc_auc": 0.9952,
+        "true_normal": 127,
+        "false_alarms": 8,
+        "missed_pneumonia": 8,
+        "found_pneumonia": 373
+      }
+    }
+  },
+  "test": {
+    "always_pneumonia": {
+      "balanced_accuracy": 0.5,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "precision": 0.625,
+      "f1": 0.7692,
+      "accuracy": 0.625,
+      "roc_auc": 0.5,
+      "true_normal": 0,
+      "false_alarms": 234,
+      "missed_pneumonia": 0,
+      "found_pneumonia": 390
+    },
+    "logistic_regression": {
+      "balanced_accuracy": 0.8299,
+      "sensitivity": 0.9718,
+      "specificity": 0.688,
+      "precision": 0.8385,
+      "f1": 0.9002,
+      "accuracy": 0.8654,
+      "roc_auc": 0.9262,
+      "true_normal": 161,
+      "false_alarms": 73,
+      "missed_pneumonia": 11,
+      "found_pneumonia": 379
+    },
+    "cnn": {
+      "42": {
+        "balanced_accuracy": 0.8128,
+        "sensitivity": 0.9846,
+        "specificity": 0.641,
+        "precision": 0.8205,
+        "f1": 0.8951,
+        "accuracy": 0.8558,
+        "roc_auc": 0.9378,
+        "true_normal": 150,
+        "false_alarms": 84,
+        "missed_pneumonia": 6,
+        "found_pneumonia": 384
+      },
+      "43": {
+        "balanced_accuracy": 0.8051,
+        "sensitivity": 0.9821,
+        "specificity": 0.6282,
+        "precision": 0.8149,
+        "f1": 0.8907,
+        "accuracy": 0.8494,
+        "roc_auc": 0.9344,
+        "true_normal": 147,
+        "false_alarms": 87,
+        "missed_pneumonia": 7,
+        "found_pneumonia": 383
+      },
+      "44": {
+        "balanced_accuracy": 0.8214,
+        "sensitivity": 0.9846,
+        "specificity": 0.6581,
+        "precision": 0.8276,
+        "f1": 0.8993,
+        "accuracy": 0.8622,
+        "roc_auc": 0.9382,
+        "true_normal": 154,
+        "false_alarms": 80,
+        "missed_pneumonia": 6,
+        "found_pneumonia": 384
+      },
+      "45": {
+        "balanced_accuracy": 0.8256,
+        "sensitivity": 0.9846,
+        "specificity": 0.6667,
+        "precision": 0.8312,
+        "f1": 0.9014,
+        "accuracy": 0.8654,
+        "roc_auc": 0.937,
+        "true_normal": 156,
+        "false_alarms": 78,
+        "missed_pneumonia": 6,
+        "found_pneumonia": 384
+      },
+      "46": {
+        "balanced_accuracy": 0.8171,
+        "sensitivity": 0.9846,
+        "specificity": 0.6496,
+        "precision": 0.824,
+        "f1": 0.8972,
+        "accuracy": 0.859,
+        "roc_auc": 0.938,
+        "true_normal": 152,
+        "false_alarms": 82,
+        "missed_pneumonia": 6,
+        "found_pneumonia": 384
+      }
+    }
+  }
+}

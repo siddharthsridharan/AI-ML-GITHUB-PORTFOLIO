@@ -1,15 +1,18 @@
 project:
-  name: health-risk-prediction
-  stage: skeleton
-random_seed: 42
-active_condition: heart_disease
+  name: chest-xray-classification
+  stage: working demo
+dataset:
+  # PneumoniaMNIST, 28 x 28 pixels, CC BY 4.0
+  url: https://zenodo.org/records/10519652/files/pneumoniamnist.npz?download=1
+  sha256: e1792d3f03751cb101e99f19a63b3c1941436c988665f47853417b05be250cd8
 paths:
-  raw_data: data/raw
-  processed_data: data/processed
-  knowledge_base: data/knowledge_base/sources.yaml
+  data: data/raw/pneumoniamnist.npz
   artifacts: artifacts
-  figures: reports/figures
-split:
-  train: 0.7
-  validation: 0.15
-  test: 0.15
+  history: reports/history.json
+  results: reports/results.json
+training:
+  seeds: [42, 43, 44, 45, 46]  # The first one is used in the dashboard.
+  max_epochs: 40
+  patience: 5
+  batch_size: 64
+  learning_rate: 0.001

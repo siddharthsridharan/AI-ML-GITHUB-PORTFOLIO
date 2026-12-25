@@ -1,0 +1,122 @@
+{
+  "method": "5-fold stratified cross-validation, seed 42",
+  "scikit_learn_version": "1.10.0",
+  "features": [
+    "G1",
+    "failures"
+  ],
+  "pass_mark": 10,
+  "selected_model": "random_forest",
+  "dataset": {
+    "students": 649,
+    "below_pass_mark": 100,
+    "final_grade_counts": {
+      "0": 15,
+      "1": 1,
+      "2": 0,
+      "3": 0,
+      "4": 0,
+      "5": 1,
+      "6": 3,
+      "7": 10,
+      "8": 35,
+      "9": 35,
+      "10": 97,
+      "11": 104,
+      "12": 72,
+      "13": 82,
+      "14": 63,
+      "15": 49,
+      "16": 36,
+      "17": 29,
+      "18": 15,
+      "19": 2,
+      "20": 0
+    },
+    "by_first_grade": [
+      {
+        "first_grade": "0-7",
+        "students": 50,
+        "below_pass_mark": 42
+      },
+      {
+        "first_grade": "8-9",
+        "students": 107,
+        "below_pass_mark": 46
+      },
+      {
+        "first_grade": "10-11",
+        "students": 186,
+        "below_pass_mark": 12
+      },
+      {
+        "first_grade": "12-13",
+        "students": 154,
+        "below_pass_mark": 0
+      },
+      {
+        "first_grade": "14+",
+        "students": 152,
+        "below_pass_mark": 0
+      }
+    ]
+  },
+  "models": [
+    {
+      "model": "grade_rule",
+      "precision": 0.5605095541401274,
+      "recall": 0.88,
+      "f1": 0.6848249027237354,
+      "students_flagged": 157,
+      "correctly_flagged": 88,
+      "unnecessary_checks": 69,
+      "missed": 12,
+      "correctly_not_flagged": 480,
+      "fold_f1_min": 0.6181818181818182,
+      "fold_f1_max": 0.75
+    },
+    {
+      "model": "logistic_regression",
+      "precision": 0.7733333333333333,
+      "recall": 0.58,
+      "f1": 0.6628571428571428,
+      "students_flagged": 75,
+      "correctly_flagged": 58,
+      "unnecessary_checks": 17,
+      "missed": 42,
+      "correctly_not_flagged": 532,
+      "fold_f1_min": 0.5555555555555556,
+      "fold_f1_max": 0.7428571428571429
+    },
+    {
+      "model": "random_forest",
+      "precision": 0.7608695652173914,
+      "recall": 0.7,
+      "f1": 0.7291666666666666,
+      "students_flagged": 92,
+      "correctly_flagged": 70,
+      "unnecessary_checks": 22,
+      "missed": 30,
+      "correctly_not_flagged": 527,
+      "fold_f1_min": 0.7,
+      "fold_f1_max": 0.8095238095238095
+    },
+    {
+      "model": "neural_network",
+      "precision": 0.7395833333333334,
+      "recall": 0.71,
+      "f1": 0.7244897959183674,
+      "students_flagged": 96,
+      "correctly_flagged": 71,
+      "unnecessary_checks": 25,
+      "missed": 29,
+      "correctly_not_flagged": 524,
+      "fold_f1_min": 0.6842105263157895,
+      "fold_f1_max": 0.7727272727272727
+    }
+  ],
+  "feature_importance": {
+    "G1": 0.5753162412574178,
+    "failures": 0.0
+  }
+}

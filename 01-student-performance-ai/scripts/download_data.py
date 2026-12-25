@@ -1,12 +1,16 @@
-"""Download the documented dataset after its license is confirmed.
+"""Download the UCI Student Performance dataset (CC BY 4.0)."""
 
-Status: not implemented (Milestone B).
-"""
+from student_performance.config import PROJECT_ROOT, load_config
+from student_performance.data.load_data import download
 
 
 def main() -> None:
-    """Run the script."""
-    raise SystemExit("scripts/download_data.py is not implemented yet (Milestone B).")
+    """Download the configured file and check its contents."""
+    config = load_config()
+    source = config["dataset"]
+    path = PROJECT_ROOT / config["paths"]["data"]
+    download(source["url"], source["file"], source["sha256"], path)
+    print(f"Saved {path}")
 
 
 if __name__ == "__main__":

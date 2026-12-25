@@ -1,18 +1,38 @@
-"""FastAPI application. Run with: uvicorn api.main:app --reload"""
+"""Flask application. Run with: flask --app api.main run --port 8000"""
 
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
+from __future__ import annotations
 
-from api.routes import explain, health, predict
+from pathlib import Path
 
-app = FastAPI(title="Student Performance Prediction API", version="0.1.0")
+from flask import Flask, jsonify
+from pydantic import ValidationError
 
-
-@app.exception_handler(NotImplementedError)
-async def not_implemented(_: Request, exc: NotImplementedError) -> JSONResponse:
-    """Report unbuilt features as HTTP 501 instead of a generic server error."""
-    return JSONResponse(status_code=501, content={"detail": str(exc) or "Not implemented"})
+from api.routes import analytics, data, health, models, predict
+from student_performance.config import PROJECT_ROOT, load_config
 
 
-for module in (health, predict, explain):
-    app.include_router(module.router, prefix="/api")
+def create_app(artifacts: Path | None = None, results: Path | None = None) -> Flask:
+    """Build the application. Tests pass their own file locations."""
+    paths = load_config()["paths"]
+    app = Flask(__name__)
+    app.config["ARTIFACTS"] = artifacts or PROJECT_ROOT / paths["artifacts"]
+    app.config["RESULTS"] = results or PROJECT_ROOT / paths["results"]
+    app.config["MAX_CONTENT_LENGTH"] = 2 * 1024 * 1024
+    for module in (health, data, analytics, models, predict):
+        app.register_blueprint(module.blueprint, url_prefix="/api")
+
+    @app.errorhandler(ValidationError)
+    def invalid_input(exc: ValidationError):
+        """Explain which input fields are wrong."""
+        errors = exc.errors(include_url=False, include_context=False, include_input=False)
+        return jsonify(detail=errors), 422
+
+    @app.errorhandler(FileNotFoundError)
+    def not_trained(_: FileNotFoundError):
+        """Report a missing model or results file."""
+        return jsonify(detail="Not available yet. Run: python scripts/train.py"), 503
+
+    return app
+
+
+app = create_app()

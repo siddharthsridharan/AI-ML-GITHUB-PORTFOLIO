@@ -1,17 +1,15 @@
 """Health-check endpoint."""
 
-from typing import Annotated, Any
+from flask import Blueprint, current_app, jsonify
 
-from fastapi import APIRouter, Depends
+from student_performance.config import load_config
 
-from api.dependencies import get_config
-from api.schemas import HealthResponse
-
-router = APIRouter(tags=["health"])
+blueprint = Blueprint("health", __name__)
 
 
-@router.get("/health")
-def health(config: Annotated[dict[str, Any], Depends(get_config)]) -> HealthResponse:
-    """Confirm the service is running and report the build stage."""
-    project = config["project"]
-    return HealthResponse(status="ok", project=project["name"], stage=project["stage"])
+@blueprint.get("/health")
+def health():
+    """Confirm the service is running and say whether a model is available."""
+    project = load_config()["project"]
+    ready = (current_app.config["ARTIFACTS"] / "model.joblib").is_file()
+    return jsonify(status="ok", project=project["name"], stage=project["stage"], model_ready=ready)

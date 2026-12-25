@@ -1,13 +1,17 @@
-"""Planned tests (Milestone B). Each is skipped until its feature exists."""
+"""Tests that later information cannot reach the model."""
 
 import pytest
 
-pytestmark = pytest.mark.skip(reason="Planned for Milestone B")
+from student_performance.features.preprocess import select_features
 
 
-def test_preprocessor_handles_unknown_categories():
-    raise NotImplementedError
+@pytest.mark.parametrize("column", ["G2", "G3", "absences"])
+def test_later_information_is_refused(frame, column):
+    with pytest.raises(ValueError, match="Not known at prediction time"):
+        select_features(frame, ["G1", column])
 
 
-def test_final_grade_is_never_a_feature():
-    raise NotImplementedError
+def test_changing_final_grade_does_not_change_inputs(frame):
+    names = ["G1", "failures"]
+    changed = frame.assign(G3=0)
+    assert select_features(frame, names).equals(select_features(changed, names))

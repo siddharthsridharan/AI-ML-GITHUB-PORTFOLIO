@@ -5,29 +5,26 @@ build-backend = "hatchling.build"
 [project]
 name = "student-performance-ai"
 version = "0.1.0"
-description = "Predict a defined student performance category and explain the factors behind it."
+description = "Compare four ways to spot students who may need academic support, using public data."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
 authors = [{ name = "Siddharth Sridharan" }]
 dependencies = [
-    "fastapi",
+    "flask>=3",
     "httpx",
     "joblib",
-    "matplotlib",
     "numpy",
     "pandas",
+    "plotly",
     "pydantic>=2",
     "pyyaml",
     "scikit-learn",
     "streamlit",
-    "uvicorn",
+    "waitress",
 ]
 
 [project.optional-dependencies]
-explain = [
-    "shap",
-]
 dev = [
     "jupyterlab",
     "matplotlib",

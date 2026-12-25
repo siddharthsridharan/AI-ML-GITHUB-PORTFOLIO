@@ -1,17 +1,12 @@
-"""Request and response models for the API."""
+"""Request models used to validate API input."""
 
-from pydantic import BaseModel, Field
-
-
-class HealthResponse(BaseModel):
-    """Service status."""
-
-    status: str
-    project: str
-    stage: str
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class PredictionRequest(BaseModel):
-    """Input features. Replace with named fields once the schema is final."""
+    """What is known after the first grading period."""
 
-    features: dict[str, float | str | None] = Field(min_length=1)
+    model_config = ConfigDict(extra="forbid")
+
+    first_grade: int = Field(ge=0, le=20)
+    failures: int = Field(ge=0, le=3)

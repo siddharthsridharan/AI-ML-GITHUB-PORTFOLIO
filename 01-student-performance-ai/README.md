@@ -1,77 +1,93 @@
 # Student Performance Prediction
 
-Predict a defined student performance category and explain the factors behind it.
+Compare four ways to spot students who may need academic support, using public data.
 
-> **Status: project skeleton (Milestone A).** The structure, configuration and health-check endpoint work. Data processing, models, evaluation and GenAI features are not implemented. No model has been trained.
+> **Status: working demo.** It runs locally and has not been deployed or used with real students.
 
-## Problem and intended users
+![Model comparison page](reports/figures/model_comparison.png)
 
-Educators often notice that a student needs help only after results are published. This project aims to estimate a performance category from documented student data and show which factors influenced the estimate. It is intended for educators and students learning about tabular machine learning.
+## Problem
 
-## Planned features
+Teachers have limited time for extra check-ins. After the first grading period, can a student's grade and past failures show who may finish the year **below 10 out of 20**? This project compares a simple rule with three trained models. Teachers always make the decision.
 
-- Documented data checks and leakage-aware splitting
-- Simple baseline, Logistic Regression, Random Forest and gradient boosting compared on the same split
-- Class-wise metrics, confusion matrix and probability calibration
-- Permutation importance and SHAP explanations
-- FastAPI service and Streamlit dashboard
-- Optional plain-language explanation based only on model outputs
+## Results
 
-## Architecture
+All methods were tested with the same 5-fold cross-validation on 649 students, 100 of whom finished below 10.
+
+| Method | F1 | Recall | Precision | Students flagged | Correctly flagged |
+|---|---:|---:|---:|---:|---:|
+| Grade rule (first grade below 10) | 0.685 | **0.88** | 0.56 | 157 | **88** |
+| Logistic Regression | 0.663 | 0.58 | **0.77** | 75 | 58 |
+| Random Forest | **0.729** | 0.70 | 0.76 | 92 | 70 |
+| Neural network (8 hidden units) | 0.724 | 0.71 | 0.74 | 96 | 71 |
+
+- **The best method depends on time.** The simple rule finds 18 more students than the Random Forest, but needs 65 more check-ins.
+- **The Random Forest learned a simple rule.** Its decisions are identical to "first grade below 9". Past failures change its score but not its decisions.
+- **The top two models are close.** The neural network's F1 is only 0.005 lower, which is too small a gap to call a winner.
+
+## Features
+
+- Checks the data and blocks columns that would reveal later results
+- Compares all four methods on the same students
+- Shows which inputs the selected model uses
+- Provides a Flask API and a Streamlit dashboard
+- Lets you try made-up examples and download the results
+
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Raw dataset] --> B[Validate and split]
-    B --> C[Preprocess and build features]
-    C --> D[Train and calibrate]
-    D --> E[Evaluate and explain]
-    D --> F[Inference]
-    F --> G[FastAPI]
+    A[UCI dataset] --> B[Check columns and file version]
+    B --> C[Keep only early information]
+    C --> D[Compare 4 methods on 5 folds]
+    D --> E[results.json]
+    D --> F[Selected model]
+    E --> G[Flask API]
+    F --> G
     G --> H[Streamlit dashboard]
-    F -.-> I[Optional GenAI explanation]
 ```
 
-See [docs/architecture.md](docs/architecture.md) for what each part does.
-
-## Data
-
-No data is included. The proposed source is the UCI Student Performance dataset. See [data/README.md](data/README.md).
+More detail: [architecture](docs/architecture.md), [methodology](docs/methodology.md) and [data exploration](notebooks/01_student_eda.ipynb).
 
 ## Tech stack
 
-- **Data and ML:** pandas, NumPy, scikit-learn
-- **Explainability:** SHAP (optional extra)
-- **API:** FastAPI, Pydantic
-- **Interface:** Streamlit
+- **Data and models:** pandas, NumPy, scikit-learn
+- **API:** Flask, Pydantic
+- **Dashboard:** Streamlit, Plotly
 - **Quality:** pytest, Ruff, GitHub Actions
 
-## Setup
+## Set up
 
-Requires Python 3.12 or newer. Commands are for Windows PowerShell; on macOS or Linux, activate with `source .venv/bin/activate`.
+Requires Python 3.12 or newer. These commands are for Windows PowerShell; on macOS or Linux, activate with `source .venv/bin/activate`.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-```
-
-For the exact pinned versions, run `pip install -r requirements-dev.txt` and then `pip install --no-deps -e .`.
-
-Optional extras, only needed for later milestones:
-
-```powershell
-pip install -e ".[explain]"   # SHAP explanations
+pip install -r requirements-dev.txt
+pip install --no-deps -e .
+python scripts/download_data.py
+python scripts/train.py
 ```
 
 ## Run
 
 ```powershell
-# Terminal 1: API at http://localhost:8000/api/health
-uvicorn api.main:app --reload
+# Terminal 1: API
+flask --app api.main run --port 8000
 
-# Terminal 2: interface at http://localhost:8501
+# Terminal 2: dashboard at http://localhost:8501
 streamlit run frontend/streamlit_app.py
 ```
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /api/health` | Check that the service is running |
+| `POST /api/data/validate` | Check a CSV without saving it |
+| `GET /api/analytics/summary` | Get totals for the dataset |
+| `GET /api/models/compare` | Get measured results |
+| `GET /api/models/importance` | See what the model uses |
+| `POST /api/predict` | Try one example |
+| `GET /api/reports/export` | Download results as CSV |
 
 ## Test
 
@@ -80,31 +96,24 @@ pytest
 ruff check .
 ```
 
-Skipped tests describe planned behaviour that is not built yet.
+## Limitations
 
-## Results
+- The data covers one course at two Portuguese schools. Results may not apply elsewhere.
+- Only 100 students finished below 10, so small differences between models may be chance.
+- The best model was chosen with the same folds used to report results, so its score may be slightly optimistic.
+- No separate, later group of students was available for a final test.
+- The model score has not been checked for calibration. Do not read it as an exact probability.
+- Fairness across groups of students has not been measured.
+- Results must not be used for grades, admission or discipline.
 
-Not yet evaluated. This section will compare each model with the baseline using measured results.
+## Next steps
 
-## Screenshots
+- Test on a later group of students
+- Check results across groups of students
+- Compare methods for a fixed number of check-ins
 
-None yet. They will be added once the interface works.
+## Data and license
 
-## Limitations and responsible use
+Data: P. Cortez (2008), [Student Performance](https://doi.org/10.24432/C5TG7T), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data is downloaded, not included. See [data/README.md](data/README.md).
 
-- Predictions must not be used for discipline, admission or grading decisions.
-- Patterns from one school system may not apply to another.
-- Feature importance shows association, not cause.
-- Earlier grades can dominate the prediction and hide other factors.
-
-## Roadmap
-
-- [x] **A:** skeleton, environment and planned data contract
-- [ ] **B:** exploratory analysis, preprocessing and baseline
-- [ ] **C:** advanced methods, evaluation and explainability
-- [ ] **D:** API, interface and optional GenAI feature
-- [ ] **E:** full tests, documentation and final review
-
-## License
-
-Code: [MIT](LICENSE). Datasets keep their own licenses.
+Code: [MIT](LICENSE).

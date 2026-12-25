@@ -1,4 +1,4 @@
-.PHONY: install lint test api frontend download-data train evaluate
+.PHONY: install lint test api frontend download-data train
 
 install:
 	python -m pip install -e ".[dev]"
@@ -11,7 +11,7 @@ test:
 	pytest
 
 api:
-	uvicorn api.main:app --reload
+	flask --app api.main run --port 8000
 
 frontend:
 	streamlit run frontend/streamlit_app.py
@@ -21,6 +21,3 @@ download-data:
 
 train:
 	python scripts/train.py
-
-evaluate:
-	python scripts/evaluate.py

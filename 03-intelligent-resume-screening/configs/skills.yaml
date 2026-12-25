@@ -1,0 +1,20 @@
+# Each skill has an ID, a label and the names that count as a mention.
+skills:
+  python: {label: Python, aliases: [python]}
+  sql: {label: SQL, aliases: [sql, structured query language]}
+  excel: {label: Excel, aliases: [excel, spreadsheet, spreadsheets]}
+  data_visualization: {label: Data visualization, aliases: [data visualization, data visualisation, dashboard, dashboards, dashboarding]}
+  power_bi: {label: Power BI, aliases: [power bi, powerbi]}
+  machine_learning: {label: Machine learning, aliases: [machine learning]}
+  scikit_learn: {label: scikit-learn, aliases: [scikit-learn, scikit learn, sklearn]}
+  tensorflow: {label: TensorFlow, aliases: [tensorflow, keras]}
+  nlp: {label: Natural language processing, aliases: [natural language processing, nlp]}
+  java: {label: Java, aliases: [java]}
+  javascript: {label: JavaScript, aliases: [javascript]}
+  react: {label: React, aliases: [react.js, reactjs, react]}
+  flask: {label: Flask, aliases: [flask]}
+  docker: {label: Docker, aliases: [docker]}
+  aws: {label: AWS, aliases: [aws, amazon web services]}
+  git: {label: Git, aliases: [git]}
+  testing: {label: Software testing, aliases: [software testing, automated testing, unit testing, unit tests]}
+  communication: {label: Communication, aliases: [communication, presenting, presented]}

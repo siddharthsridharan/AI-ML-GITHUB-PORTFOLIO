@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        project: [03-intelligent-resume-screening, 04-semantic-job-recommender]
+        project: [04-semantic-job-recommender]
     defaults:
       run:
         working-directory: ${{ matrix.project }}/frontend

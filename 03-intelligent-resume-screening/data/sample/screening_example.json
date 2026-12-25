@@ -1,0 +1,15 @@
+{
+  "notice": "FICTIONAL DEMO DATA. These resumes and this job do not describe real people or a real employer.",
+  "job": {
+    "title": "Junior Data Analyst",
+    "description": "Prepare weekly reports with Python, query student records with SQL and build Excel summaries.",
+    "required_skills": ["python", "sql", "excel"]
+  },
+  "resumes": [
+    {"id": "P01", "text": "Built attendance reports using Python for a college club.\nQueried event records with SQL and corrected duplicate entries.\nMentored two new volunteers."},
+    {"id": "P02", "text": "Planning to learn Python, SQL and Excel this year.\nInterested in reports and student records.\nHelped at a book fair."},
+    {"id": "P03", "text": "Used structured query language to check library loans.\nPrepared monthly budgets in spreadsheets."},
+    {"id": "P04", "text": "Designed posters and ran social media pages.\nNo experience with SQL.\nPresented campaign results to a small team."},
+    {"id": "P05", "text": "Organised a school garden and trained new helpers.\nManaged a small budget for tools."}
+  ]
+}

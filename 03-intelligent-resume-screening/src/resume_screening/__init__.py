@@ -1,1 +1,1 @@
-"""Intelligent Resume Screening."""
+"""Resume Screening Assistant."""

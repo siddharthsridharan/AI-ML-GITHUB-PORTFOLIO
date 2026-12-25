@@ -9,7 +9,6 @@ import yaml
 import resume_screening
 from resume_screening.config import CONFIG_DIR, load_config
 from resume_screening.utils.logging import setup_logging
-from resume_screening.utils.seed import set_seed
 
 MODULES = [m.name for m in pkgutil.walk_packages(resume_screening.__path__, "resume_screening.")]
 
@@ -27,15 +26,6 @@ def test_config_parses(path):
 def test_missing_config_is_reported():
     with pytest.raises(FileNotFoundError):
         load_config("does_not_exist")
-
-
-def test_seed_makes_numpy_repeatable():
-    import numpy as np
-
-    set_seed(42)
-    first = np.random.rand(3)
-    set_seed(42)
-    assert (first == np.random.rand(3)).all()
 
 
 def test_logging_config_is_valid():

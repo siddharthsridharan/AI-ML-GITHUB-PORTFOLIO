@@ -1,12 +1,8 @@
 project:
   name: intelligent-resume-screening
-  stage: skeleton
-random_seed: 42
+  stage: working demo
+paths:
+  sample: data/sample/screening_example.json
 uploads:
-  allowed_extensions: [.pdf, .docx]
   max_size_mb: 5
-ranking:
-  matcher: tfidf
-  top_k: 10
-review:
-  human_review_required: true
+  max_pages: 20

@@ -1,20 +1,21 @@
 """Request models used to validate API input."""
 
-from pydantic import BaseModel, Field
+from typing import Literal
+
+from pydantic import Field
+
+from resume_screening.schemas import JobDescription, Resume, Review, Strict
 
 
-class RankingRequest(BaseModel):
-    """Resumes to rank against one job description."""
+class MatchRequest(Strict):
+    """A job and the resumes to compare with it."""
 
-    job_title: str = Field(min_length=1)
-    job_description: str = Field(min_length=1)
-    resume_ids: list[str] = Field(min_length=1)
+    job: JobDescription
+    resumes: list[Resume] = Field(min_length=1, max_length=100)
 
 
-class ReviewRequest(BaseModel):
-    """A human reviewer's notes."""
+class ExportRequest(Strict):
+    """Reviewed results to download."""
 
-    resume_id: str
-    job_id: str
-    reviewer_id: str
-    notes: str = ""
+    reviews: list[Review] = Field(min_length=1, max_length=100)
+    format: Literal["xlsx", "csv"] = "xlsx"

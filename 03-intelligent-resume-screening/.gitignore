@@ -17,17 +17,12 @@ htmlcov/
 !.env.example
 .streamlit/secrets.toml
 
-# Data and trained models: ignored so private files are not committed by accident
-data/sample_resumes/*
-!data/sample_resumes/.gitkeep
-data/sample_jobs/*
-!data/sample_jobs/.gitkeep
-artifacts/*
-!artifacts/.gitkeep
-
-# Frontend
-node_modules/
-frontend/dist/
+# Resumes, labels and exports: ignored so private files are not committed by accident
+*.pdf
+*.docx
+*.xlsx
+*.csv
+data/labels/
 
 # Editor and OS
 .vscode/

@@ -1,8 +1,7 @@
-.PHONY: install lint test api frontend rank-candidates evaluate run-fairness-audit
+.PHONY: install lint test api frontend demo evaluate
 
 install:
 	python -m pip install -e ".[dev]"
-	cd frontend && npm ci
 
 lint:
 	ruff check .
@@ -15,13 +14,10 @@ api:
 	flask --app api.main run --port 8000
 
 frontend:
-	cd frontend && npm run dev
+	streamlit run frontend/streamlit_app.py
 
-rank-candidates:
-	python scripts/rank_candidates.py
+demo:
+	python scripts/run_demo.py
 
 evaluate:
 	python scripts/evaluate.py
-
-run-fairness-audit:
-	python scripts/run_fairness_audit.py

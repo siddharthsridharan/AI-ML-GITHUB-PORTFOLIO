@@ -1,24 +1,31 @@
 # Data
 
-**Status:** no data is included in this repository.
+`sample/screening_example.json` contains one job and five resumes. All of them are **fictional** and were written for this demo. They include cases that are easy to get wrong, such as a plan to learn a skill.
 
 ## Rules
 
 - Never commit a real resume, even with the name removed.
-- Any future samples must be synthetic, clearly labelled and approved for this project.
-- Results from synthetic samples must be described as illustrative.
+- Use only resumes you have permission to process.
+- Describe results from the fictional sample as illustrative.
 
-## Planned contract
+Git ignores PDF, Word, Excel and CSV files, and the `labels/` folder.
 
-| Item | Format | Notes |
-|---|---|---|
-| Resume | PDF or DOCX | Parsed into the `ParsedResume` schema |
-| Job description | Text | Parsed into the `JobDescription` schema |
-| Relevance label | CSV | Human judgement used to evaluate ranking |
+## Add labels for evaluation
 
-## Folders
+Save reviewer labels as `data/labels/relevance.json`, then run `python scripts/evaluate.py`. `relevant` lists the resumes that a reviewer judged suitable for the job. Each job needs at least one.
 
-- `sample_resumes/`, `sample_jobs/`: empty and ignored by Git
-- `relevance_labels/`: format for human relevance labels
+```json
+[
+  {
+    "job": {
+      "title": "Junior Data Analyst",
+      "description": "Prepare weekly reports with Python.",
+      "required_skills": ["python"]
+    },
+    "resumes": [{"id": "P01", "text": "Built reports using Python."}],
+    "relevant": ["P01"]
+  }
+]
+```
 
-To commit approved synthetic samples later, change the matching rule in `.gitignore`.
+Reviewers should label resumes before seeing the scores. Otherwise, the scores may influence them.

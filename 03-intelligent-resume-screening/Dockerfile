@@ -6,6 +6,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY src ./src
 COPY api ./api
 COPY configs ./configs
+COPY data/sample ./data/sample
 RUN pip install --no-cache-dir --no-deps -e .
 RUN useradd --create-home appuser
 USER appuser

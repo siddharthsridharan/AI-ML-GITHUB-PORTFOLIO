@@ -1,17 +1,18 @@
-"""Planned tests (Milestone B). Each is skipped until its feature exists."""
+"""Tests for the evaluation metrics."""
 
 import pytest
 
-pytestmark = pytest.mark.skip(reason="Planned for Milestone B")
+from resume_screening.evaluation.metrics import precision_at_k, recall_at_k
 
 
-def test_precision_at_k_known_example():
-    raise NotImplementedError
+def test_known_example():
+    ranked, relevant = ["a", "b", "c", "d"], {"a", "c", "d", "e"}
+    assert precision_at_k(ranked, relevant, 3) == pytest.approx(2 / 3)
+    assert recall_at_k(ranked, relevant, 3) == 0.5
 
 
-def test_recall_at_k_known_example():
-    raise NotImplementedError
-
-
-def test_ndcg_at_k_perfect_ranking():
-    raise NotImplementedError
+def test_invalid_input_is_refused():
+    with pytest.raises(ValueError):
+        precision_at_k([], set(), 0)
+    with pytest.raises(ValueError):
+        recall_at_k(["a"], set(), 1)

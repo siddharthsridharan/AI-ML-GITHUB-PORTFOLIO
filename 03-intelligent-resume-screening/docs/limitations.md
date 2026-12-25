@@ -1,8 +1,11 @@
-# Limitations
+# Known failure cases
 
-- Scores are decision support. The system must never reject a candidate automatically.
-- Unusual layouts and scanned PDFs may be parsed poorly.
-- Text can reveal protected characteristics indirectly, even after redaction.
-- A fairness audit on a small sample cannot prove that a system is fair.
+| Text | Result | Why |
+|---|---|---|
+| "Will present Python project results" | Unclear | "Will" is treated as a plan |
+| "Python is on my list for next year" | Mentioned | No warning word is present |
+| "Designed relational databases" | SQL not found | The skill is implied, not named |
+| A two-column PDF | May be misread | Text can come out in the wrong order |
+| A scanned PDF | Refused | It contains an image, not text |
 
-Measured failure cases will be added after evaluation.
+The main limits are in the [README](../README.md#limitations-and-responsible-use).

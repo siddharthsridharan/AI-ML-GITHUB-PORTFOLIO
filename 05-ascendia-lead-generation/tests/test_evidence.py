@@ -32,10 +32,30 @@ def test_quote_is_exact_source_text(make_company, terms):
         "We are planning to add structural engineering.",
         "Formerly a structural engineering firm.",
         "We sell furniture.",
+        "We sell software to structural engineering companies.",
+        "We supply steel for structural engineering firms.",
+        "We support leading UK structural engineering teams.",
+        "Our clients are structural engineering firms.",
+        "We sell structural engineering software.",
     ],
 )
 def test_unsupported_service_is_not_evidence(make_company, terms, text):
     assert services(make_company(text), terms) == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "We are a structural engineering firm.",
+        "We provide structural engineering to construction companies.",
+        "We are known for our structural engineering team.",
+        "We are proud to be a structural engineering company.",
+        "We are a consultancy with a structural engineering team.",
+        "We sell structural engineering software and offer structural engineering.",
+    ],
+)
+def test_company_offering_the_service_is_evidence(make_company, terms, text):
+    assert len(services(make_company(text), terms)) == 1
 
 
 @pytest.mark.parametrize(

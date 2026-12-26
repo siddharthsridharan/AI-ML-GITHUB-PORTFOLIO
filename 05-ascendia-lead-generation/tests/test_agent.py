@@ -45,6 +45,13 @@ def test_sample_scenarios(leads):
     assert {key: lead.status for key, lead in leads.items()} == EXPECTED
 
 
+def test_seller_to_engineering_firms_needs_evidence(make_company, brief):
+    text = "We sell software to structural engineering companies. Our office is in Leeds."
+    lead = run_research(brief, RulesPlanner(), [make_company(text)])[0]
+    assert lead.status is Status.INSUFFICIENT_EVIDENCE
+    assert [finding.field for finding in lead.findings] == ["location"]
+
+
 def test_every_summary_quote_comes_from_a_source(leads):
     texts = {s.id: s.text for lead in leads.values() for s in lead.company.sources}
     for lead in leads.values():

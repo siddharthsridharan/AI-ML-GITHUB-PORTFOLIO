@@ -38,6 +38,7 @@ Select an image to open its project.
 
 ## Background
 
+- **Student performance** is based on an internship at Edufyi Tech Solutions. This is a new version built with public data, and its results are separate from the internship.
 - **Chest X-rays** is a new project, separate from Siddharth's 2024 academic project on medical images.
 - **Lead research** was inspired by an internship at Ascendia Expansion Solutions LLP. It contains no company data, contacts or internal workflows.
 

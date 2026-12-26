@@ -3,6 +3,8 @@
 Compare four ways to spot students who may need academic support, using public data.
 
 > **Status: working demo.** It runs locally and has not been deployed or used with real students.
+>
+> Based on internship work at Edufyi Tech Solutions. This is a new version built with public data. It contains no company data, and its results are separate from the internship.
 
 ![Model comparison page](reports/figures/model_comparison.png)
 

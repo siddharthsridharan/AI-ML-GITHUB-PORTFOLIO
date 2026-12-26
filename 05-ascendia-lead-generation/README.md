@@ -96,7 +96,7 @@ flask --app api.main run --port 8000
 streamlit run frontend/streamlit_app.py
 ```
 
-To try the AI planner, install [Ollama](https://ollama.com), download a model that supports structured output, set `OLLAMA_MODEL` to its name before starting the API, and choose "Local AI model" in the dashboard.
+To try the AI planner, install [Ollama](https://ollama.com), download a model with `ollama pull llama3.2:3b`, set `OLLAMA_MODEL` to `llama3.2:3b` before starting the API, and choose "Local AI model" in the dashboard.
 
 | Endpoint | Purpose |
 |---|---|
@@ -125,7 +125,7 @@ ruff check .
 - A company with real offices in two countries is marked as a conflict.
 - Finding a quote shows what a source says. It does not prove the source is correct.
 - Duplicates are found by exact domain or cleaned name, and only within one run.
-- The optional AI planner is tested with simulated answers, not with a live model.
+- The optional AI planner adds no value yet. In three live runs with Llama 3.2 3B, it chose the same order as the rules every time and gave the same results, but took about 8 seconds instead of a fraction of a second. Both checks always run, so the order cannot change the result.
 - There is no login, so a reviewer's name is not verified. Run it only on your own computer.
 
 This project does not search the web, scrape sites, collect personal contact details or send messages.
@@ -133,7 +133,7 @@ This project does not search the web, scrape sites, collect personal contact det
 ## Next steps
 
 - Measure accuracy on company text labelled by independent reviewers
-- Compare the AI planner with the rules for speed and value
+- Give the AI planner a real choice, such as when to look for more evidence
 - Find duplicates across earlier runs
 
 ## License

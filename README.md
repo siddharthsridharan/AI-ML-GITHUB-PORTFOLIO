@@ -45,7 +45,7 @@ Select an image to open its project.
 ## Current limits
 
 - Ranking quality in the resume and job projects has not been measured with human reviewers.
-- The optional local AI model in the job and lead projects has not been tested with a live model.
+- The optional local AI model works in both the job and lead projects, tested with Llama 3.2 3B. Some of its practice tasks were wrong, and in lead research it gave the same results as simple rules, only slower.
 
 ## Run a project
 

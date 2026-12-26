@@ -27,5 +27,5 @@ flowchart LR
 
 - **Ranking and AI are separate.** The AI model cannot affect which jobs appear.
 - **The AI model sees one known skill name.** It never receives the student's text.
-- **AI drafts are checked.** Drafts that claim experience, mention a resume or contain links are refused. This check is simple and can miss problems, so drafts are labelled.
+- **AI drafts are checked.** Drafts that claim experience, mention a resume, contain outside links or code blocks, or are only a title are refused. This check is simple and can miss problems, so drafts are labelled.
 - **Profiles are not stored.** Only saved job IDs are kept.

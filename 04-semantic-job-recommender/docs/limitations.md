@@ -5,5 +5,5 @@
 - Longer job descriptions can lower a score, even when the same skills match.
 - Only skills listed in `configs/skills.yaml` are recognized as skills.
 - Student skills are self-reported and are not checked.
-- The optional AI model is tested with simulated answers, not with a live model. Its drafts need checking.
+- AI drafts can be wrong, so check them. In one live run with Llama 3.2 3B, all 18 drafts passed the automatic checks, but at least two were bad: one used a Flask command that does not exist, and one was not about its skill. The prompt was improved using these same skills, so other skills or models may do worse.
 - Saved jobs are for one person on one computer. There is no login.

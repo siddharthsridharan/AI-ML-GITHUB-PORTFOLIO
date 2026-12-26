@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-# Column name -> (lowest, highest) allowed value.
-RANGES = {"G1": (0, 20), "failures": (0, 4), "G3": (0, 20)}
+# Column name -> (lowest, highest) allowed value. The prediction API uses the same limits.
+RANGES = {"G1": (0, 20), "failures": (0, 3), "G3": (0, 20)}
 
 
 def validate_schema(frame: pd.DataFrame, require_target: bool = True) -> list[str]:

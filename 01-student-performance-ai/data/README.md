@@ -17,7 +17,7 @@ The script checks the file's SHA-256 checksum, so a changed file is rejected.
 | Column | Role | Reason |
 |---|---|---|
 | `G1` | Input | First-period grade, known when the prediction is made |
-| `failures` | Input | Past class failures, known when the prediction is made |
+| `failures` | Input | Past class failures (0 to 3), known when the prediction is made |
 | `G3` | Target only | Final grade; below 10 is the group of interest |
 | `G2` | Blocked | Second-period grade, known only later |
 | `absences` | Blocked | Full-year total, known only later |

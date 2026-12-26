@@ -44,6 +44,14 @@ def test_invalid_input_is_rejected(client, payload):
     assert client.post("/api/predict", json=payload).status_code == 422
 
 
+@pytest.mark.parametrize(("failures", "allowed"), [(0, True), (3, True), (4, False)])
+def test_upload_and_prediction_allow_the_same_failures(client, failures, allowed):
+    upload = {"file": (io.BytesIO(f"G1;failures;G3\n9;{failures};10\n".encode()), "a.csv")}
+    assert client.post("/api/data/validate", data=upload).get_json()["valid"] is allowed
+    response = client.post("/api/predict", json={"first_grade": 9, "failures": failures})
+    assert response.status_code == (200 if allowed else 422)
+
+
 def test_validate_upload(client):
     good = {"file": (io.BytesIO(b"G1;failures;G3\n9;0;10\n"), "a.csv")}
     assert client.post("/api/data/validate", data=good).get_json()["valid"] is True

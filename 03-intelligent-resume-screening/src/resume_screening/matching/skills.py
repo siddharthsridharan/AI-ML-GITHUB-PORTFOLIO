@@ -12,6 +12,14 @@ UNCLEAR = re.compile(
     r"hoping|want|wanting|interested|aim|aiming|will|future)\b|n't\b",
     re.IGNORECASE,
 )
+# Places where a sentence can turn from experience to a plan or gap, or back again.
+TURNS = re.compile(
+    r"[,;]?\s+(?=(?:but|however|although|though|whereas|while)\b)"
+    r"|(?:,|,?\s+and)\s+(?=(?:am |currently |now |still |have |has |do |does )*"
+    r"(?:no|not|never|without|lack|lacking|learning|plan|plans|planning|hope|hoping|want|wanting|"
+    r"interested|aim|aiming|will|haven't|don't)\b)",
+    re.IGNORECASE,
+)
 # A line ending like this carries on to the next one.
 CONTINUES = re.compile(
     r"(?:,|\b(?:a|an|and|any|experience|for|in|knowledge|learn|learning|no|of|or|the|to|use|used|"
@@ -43,13 +51,36 @@ def split_sentences(text: str) -> list[str]:
     return [part for part in parts if part]
 
 
+def split_clauses(sentence: str, skill_ids: set[str]) -> list[str]:
+    """Split a sentence so that a plan to learn one skill does not affect another.
+
+    A part that names no known skill may describe its neighbour, as in "Python, but no
+    professional experience". It stays joined to that neighbour, which keeps the result cautious.
+    """
+    clauses: list[str] = []
+    joins_next = False
+    for part in TURNS.split(sentence):
+        has_skill = not skill_ids.isdisjoint(re.findall(r"\w+", part))
+        if clauses and (joins_next or not has_skill):
+            clauses[-1] += f" {part}"
+            joins_next = joins_next and not has_skill
+        else:
+            clauses.append(part)
+            joins_next = not has_skill
+    return clauses
+
+
 def find_evidence(text: str, required: list[str], skills: dict[str, dict]) -> list[SkillEvidence]:
     """Return the status and quotes for each required skill."""
     sentences = [(s, replace_aliases(s, skills)) for s in split_sentences(text)]
     results = []
     for skill in dict.fromkeys(required):
         found = [(s, r) for s, r in sentences if re.search(rf"\b{skill}\b", r)]
-        clear = [sentence for sentence, replaced in found if not UNCLEAR.search(replaced)]
+        clear = any(
+            re.search(rf"\b{skill}\b", clause) and not UNCLEAR.search(clause)
+            for _, replaced in found
+            for clause in split_clauses(replaced, set(skills))
+        )
         if clear:
             status = Evidence.MENTIONED
         else:

@@ -13,11 +13,13 @@ Step 2 means that a name or hobby cannot change a score unless the same word is 
 
 | Status | Meaning |
 |---|---|
-| Mentioned | At least one sentence names the skill without a warning word |
-| Unclear | Every sentence that names it also has a word such as "planning", "no" or "without" |
+| Mentioned | At least one sentence part names the skill without a warning word |
+| Unclear | Every sentence part that names it also has a word such as "planning", "no" or "without" |
 | Not found | No sentence names it |
 
 The status never changes the score. The dashboard warns the reviewer when a resume with unclear skills ranks above one with more clear mentions.
+
+A sentence is split where it turns, for example at "but" or before "no" or "planning". In "I used Python in production but plan to learn SQL", Python is mentioned and SQL is unclear. A part that names no known skill stays with its neighbour, so "Python, but no professional experience" is still unclear.
 
 PDFs often break a sentence over two lines. Lines that clearly continue are read together, so "Planning to learn" is not separated from "Python".
 

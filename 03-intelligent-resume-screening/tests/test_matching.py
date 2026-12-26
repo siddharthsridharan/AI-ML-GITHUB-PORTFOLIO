@@ -50,6 +50,18 @@ def test_every_quote_is_exact(ranked):
         ("No experience with\nDocker", "docker", "unclear"),
         ("Interested in design\nPython project for a club", "python", "mentioned"),
         ("Wrote JavaScript.", "java", "not_found"),
+        ("I used Python in production but plan to learn SQL.", "python", "mentioned"),
+        ("I used Python in production but plan to learn SQL.", "sql", "unclear"),
+        ("I plan to learn SQL but have used Python.", "sql", "unclear"),
+        ("I plan to learn SQL but have used Python.", "python", "mentioned"),
+        ("Built Python tools, no SQL.", "python", "mentioned"),
+        ("Built Python tools, no SQL.", "sql", "unclear"),
+        ("Used Python and am learning SQL.", "python", "mentioned"),
+        ("Used Python and am learning SQL.", "sql", "unclear"),
+        ("Planning to learn Python, SQL and Excel.", "excel", "unclear"),
+        ("No Python, SQL or Excel.", "sql", "unclear"),
+        ("Know some Python, but no professional experience.", "python", "unclear"),
+        ("Although I plan to improve, I have used Python.", "python", "unclear"),
     ],
 )
 def test_context(skills, text, skill, expected):
